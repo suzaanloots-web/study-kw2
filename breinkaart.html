@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breinkaart — Geskiedenis Kwartaal 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5efe6;
+    font-family: 'Nunito', sans-serif;
+    color: #3a2a1a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: linear-gradient(135deg, #5a3a1a, #7a5a2a);
+    color: #faf0e0;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #c8860a;
+  }
+  header h1 { font-size: 1.4rem; font-weight: 800; }
+  header p { font-size: 0.75rem; opacity: 0.7; margin-top: 0.2rem; }
+
+  /* NAV BAR */
+  .nav-bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    background: #efe5d5;
+    border-bottom: 2px solid #e0d0b0;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    border: 2px solid #b09060;
+    background: #fff;
+    color: #5a3a1a;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-link:hover { background: #f5edd5; }
+  .nav-link.active {
+    background: #c8860a;
+    color: #fff;
+    border-color: #c8860a;
+    box-shadow: 0 2px 8px rgba(200,134,10,0.3);
+    pointer-events: none;
+  }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    background: #f0e8da;
+    border-bottom: 2px solid #e0d0b0;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 2px solid #b09060;
+    background: #fff;
+    color: #5a3a1a;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .tab-btn:hover { background: #f5edd5; }
+  .tab-btn.active {
+    background: #c8860a;
+    color: #fff;
+    border-color: #c8860a;
+    box-shadow: 0 2px 8px rgba(200,134,10,0.3);
+  }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  /* CENTRAL BUBBLE */
+  .centre-bubble {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin: 0 auto 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+    animation: bubblePulse 3s ease-in-out infinite;
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 0.5s, transform 0.5s;
+    position: relative;
+    z-index: 2;
+  }
+  .centre-bubble.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .centre-bubble .bubble-emoji { font-size: 2rem; margin-bottom: 0.2rem; }
+  .centre-bubble .bubble-title { font-size: 0.85rem; line-height: 1.2; padding: 0 0.5rem; }
+  .centre-bubble .bubble-sub { font-size: 0.6rem; opacity: 0.8; margin-top: 0.15rem; }
+
+  @keyframes bubblePulse {
+    0%, 100% { box-shadow: 0 6px 25px rgba(0,0,0,0.2); }
+    50% { box-shadow: 0 6px 35px rgba(200,134,10,0.35); }
+  }
+
+  /* Eenheid colours */
+  .theme-e1 .centre-bubble { background: linear-gradient(135deg, #c8860a, #e8a030); }
+  .theme-e2 .centre-bubble { background: linear-gradient(135deg, #3a7a2a, #5a9a4a); }
+  .theme-e3 .centre-bubble { background: linear-gradient(135deg, #2a5a8a, #4a7aaa); }
+
+  /* CONNECTOR LINE */
+  .connector {
+    width: 3px;
+    height: 30px;
+    margin: 0 auto;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.4s 0.3s;
+  }
+  .connector.show { opacity: 1; }
+  .theme-e1 .connector { background: #c8860a; }
+  .theme-e2 .connector { background: #3a7a2a; }
+  .theme-e3 .connector { background: #2a5a8a; }
+
+  /* BRANCH GRID */
+  .branch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    margin-top: 0.8rem;
+  }
+
+  .branch-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid #d0c0a0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.15s;
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  .branch-card.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.2s;
+  }
+  .branch-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .branch-card.expanded { transform: translateY(0) !important; }
+
+  .branch-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    user-select: none;
+  }
+  .branch-emoji { font-size: 1.5rem; flex-shrink: 0; }
+  .branch-title { font-size: 0.85rem; font-weight: 700; flex: 1; }
+  .branch-arrow {
+    font-size: 0.7rem;
+    color: #a09080;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .branch-card.expanded .branch-arrow { transform: rotate(180deg); }
+
+  .branch-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 1rem;
+  }
+  .branch-card.expanded .branch-body {
+    max-height: 600px;
+    padding: 0 1rem 0.8rem;
+  }
+
+  .branch-body hr {
+    border: none;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    margin-bottom: 0.6rem;
+  }
+
+  .leaf-list {
+    list-style: none;
+    padding: 0;
+  }
+  .leaf-list li {
+    padding: 0.25rem 0 0.25rem 1.2rem;
+    position: relative;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .branch-card.expanded .leaf-list li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .leaf-list li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  /* STAGGERED LEAF ANIMATION */
+  .branch-card.expanded .leaf-list li:nth-child(1) { transition-delay: 0.05s; }
+  .branch-card.expanded .leaf-list li:nth-child(2) { transition-delay: 0.1s; }
+  .branch-card.expanded .leaf-list li:nth-child(3) { transition-delay: 0.15s; }
+  .branch-card.expanded .leaf-list li:nth-child(4) { transition-delay: 0.2s; }
+  .branch-card.expanded .leaf-list li:nth-child(5) { transition-delay: 0.25s; }
+  .branch-card.expanded .leaf-list li:nth-child(6) { transition-delay: 0.3s; }
+  .branch-card.expanded .leaf-list li:nth-child(7) { transition-delay: 0.35s; }
+  .branch-card.expanded .leaf-list li:nth-child(8) { transition-delay: 0.4s; }
+  .branch-card.expanded .leaf-list li:nth-child(9) { transition-delay: 0.45s; }
+
+  /* HINT */
+  .hint-text {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #a09080;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  /* E1 BRANCH COLORS */
+  .theme-e1 .branch-card:nth-child(1) { border-left-color: #c8860a; }
+  .theme-e1 .branch-card:nth-child(2) { border-left-color: #b07808; }
+  .theme-e1 .branch-card:nth-child(3) { border-left-color: #987020; }
+  .theme-e1 .branch-card:nth-child(4) { border-left-color: #806018; }
+  .theme-e1 .branch-card:nth-child(5) { border-left-color: #a08830; }
+  .theme-e1 .leaf-list li::before { color: #c8860a; }
+
+  /* E2 BRANCH COLORS */
+  .theme-e2 .branch-card:nth-child(1) { border-left-color: #5a8a3a; }
+  .theme-e2 .branch-card:nth-child(2) { border-left-color: #4a7a2a; }
+  .theme-e2 .branch-card:nth-child(3) { border-left-color: #6a9a4a; }
+  .theme-e2 .branch-card:nth-child(4) { border-left-color: #3a6a1a; }
+  .theme-e2 .branch-card:nth-child(5) { border-left-color: #7aaa5a; }
+  .theme-e2 .branch-card:nth-child(6) { border-left-color: #2a5a0a; }
+  .theme-e2 .branch-card:nth-child(7) { border-left-color: #4a7a3a; }
+  .theme-e2 .leaf-list li::before { color: #3a7a2a; }
+
+  /* E3 BRANCH COLORS */
+  .theme-e3 .branch-card:nth-child(1) { border-left-color: #3a6a9a; }
+  .theme-e3 .branch-card:nth-child(2) { border-left-color: #2a5a8a; }
+  .theme-e3 .branch-card:nth-child(3) { border-left-color: #4a7aaa; }
+  .theme-e3 .leaf-list li::before { color: #2a5a8a; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.1rem; }
+    .nav-bar { gap: 0.25rem; }
+    .nav-link { font-size: 0.65rem; padding: 0.35rem 0.6rem; }
+    .tab-bar { gap: 0.3rem; }
+    .tab-btn { font-size: 0.7rem; padding: 0.4rem 0.8rem; }
+    main { padding: 1rem 0.6rem; }
+    .centre-bubble { width: 140px; height: 140px; }
+    .centre-bubble .bubble-emoji { font-size: 1.6rem; }
+    .centre-bubble .bubble-title { font-size: 0.75rem; }
+    .branch-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+    .branch-header { padding: 0.7rem 0.8rem; }
+    .branch-emoji { font-size: 1.3rem; }
+    .branch-title { font-size: 0.8rem; }
+    .leaf-list li { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>&#x1F9E0; Breinkaart &mdash; Geskiedenis</h1>
+  <p>Graad 5 &middot; Kwartaal 2 &middot; Tik op &rsquo;n tak om dit oop te maak</p>
+</header>
+
+<nav class="nav-bar">
+  <a class="nav-link" href="flitskaarte.html">&#x1F0CF; Flitskaarte</a>
+  <a class="nav-link active" href="breinkaart.html">&#x1F9E0; Breinkaart</a>
+  <a class="nav-link" href="vergelyk.html">&#x2696;&#xFE0F; Vergelyk</a>
+  <a class="nav-link" href="prosesse.html">&#x1F504; Prosesse</a>
+  <a class="nav-link" href="rolle.html">&#x1F465; Rolle</a>
+</nav>
+
+<div class="tab-bar" id="tab-bar"></div>
+
+<main id="main-area">
+  <div class="centre-bubble" id="centre-bubble">
+    <div class="bubble-emoji" id="bubble-emoji"></div>
+    <div class="bubble-title" id="bubble-title"></div>
+    <div class="bubble-sub" id="bubble-sub"></div>
+  </div>
+  <div class="connector" id="connector"></div>
+  <div class="branch-grid" id="branch-grid"></div>
+  <div class="hint-text" id="hint-text">&#x1F446; Tik op 'n tak om die feite te sien</div>
+</main>
+
+<script>
+const eenhede = [
+  {
+    id: "e1",
+    tab: "Van Nomades na Boere",
+    theme: "theme-e1",
+    centre: { emoji: "\u{1F33E}", title: "Van Nomades na Boere", sub: "Oorgang van rondtrek na boerdery" },
+    branches: [
+      {
+        emoji: "\u{1F9ED}", title: "Nomadiese Lewe",
+        facts: [
+          "Tot ~10 000 jaar gelede was meeste mense nomades",
+          "Het rondgetrek op soek na kos en water"
+        ]
+      },
+      {
+        emoji: "\u{1F331}", title: "Ontdekking van Boerdery",
+        facts: [
+          "Saad van wilde plante in grond sit = kos groei",
+          "Diere begin makmaak",
+          "Mense begin op een plek bly"
+        ]
+      },
+      {
+        emoji: "\u{1F6B6}", title: "Boere Trek Suidwaarts",
+        facts: [
+          "~2 000 jaar gelede vanuit noorde van Afrika",
+          "Ooreenkomste met Khoi-Khoi: vestig op grond, jag, vee",
+          "Verskil: boere verbou gewasse, glo grond behoort aan hulle"
+        ]
+      },
+      {
+        emoji: "\u{1F30D}", title: "Grond",
+        facts: [
+          "Khoisan: geen grondeienaarskap, pas aan by omgewing",
+          "Boere: grond behoort aan ons, wil aan kinders nalaat",
+          "Hoofman en raad verdeel grond",
+          "Die boere se aktiwiteite en meer gevestigde lewenstyl het die omgewing verander"
+        ]
+      },
+      {
+        emoji: "\u{1F91D}", title: "Interaksie met Khoisan",
+        facts: [
+          "Soms konflik (grond, water), soms samewerking",
+          "Bewyse van vreedsame saamleef oor 2 000 jaar",
+          "Kliekklanke oorgeneem, kunswerke op boeregemeenskappe se terreine",
+          "Boere ruil ysterwerktuie, wapens en ornamente vir vleis en diervelle",
+          "Khoisan in diens geneem as jagters en veewagters",
+          "San deel vaardighede om re\u00EBn te maak",
+          "Sommige Khoisan en boere het met mekaar getrou",
+          "Stories vertel om mekaar te vermaak",
+          "Boere stel landbou en metaalwerktegnologie bekend"
+        ]
+      }
+    ]
+  },
+  {
+    id: "e2",
+    tab: "Boeregemeenskappe",
+    theme: "theme-e2",
+    centre: { emoji: "\u{1F3E1}", title: "Boeregemeenskappe", sub: "Hoe het boeregemeenskappe geleef?" },
+    branches: [
+      {
+        emoji: "\u{1F451}", title: "Kapteinsgebiede",
+        facts: [
+          "Een of meer dorpies onder stamhoof",
+          "Het voortdurend verander",
+          "Groter gemeenskappe as San/Khoi-Khoi"
+        ]
+      },
+      {
+        emoji: "\u{1F6D6}", title: "Dorpies & Woonplekke",
+        facts: [
+          "Hutte: strooidakke, modder/beesmis mure",
+          "Hutte om sentrale veekraal",
+          "Ho\u00EB heining van doringtakke",
+          "Hoofman = grootste groep hutte",
+          "Hutte van natuurlike materiale gemaak, wonings naby mekaar gebou"
+        ]
+      },
+      {
+        emoji: "\u{1F33F}", title: "Landbou",
+        facts: [
+          "Groente: koring, sorghum",
+          "Vrugte: pampoen, waatlemoene",
+          "Grane stoor vir winter, saad b\u00EAre",
+          "Voordele: gesonde dieet, mis vir bemesting, oorskot stoor",
+          "Klipfondamente van graanskure ontdek",
+          "Putte met mis uitgevoer waarin graan gestoor is",
+          "Meulstene om manna en sorghum fyn te maal"
+        ]
+      },
+      {
+        emoji: "\u{1F934}", title: "Hoofman",
+        facts: [
+          "Rykste man (meeste beeste)",
+          "Besluite met ryk mans",
+          "Beheer kos en saadberging",
+          "Sorg vir weduwees, armes, besoekers",
+          "In sommige dorpies was die beeskraal waar mans bymekaargekom en besluite geneem het"
+        ]
+      },
+      {
+        emoji: "\u{1F404}", title: "Beeste",
+        facts: [
+          "Behoort aan individue (slegs mans)",
+          "Meer beeste = ryker",
+          "Melk belangriker as vleis \u2014 diere slegs vir spesiale geleenthede geslag",
+          "Diere uitgeruil en as betaling gebruik",
+          "Velle en horings verwerk vir klere, houers en skilde",
+          "Beesmis as brandstof gebruik",
+          "Beesmis gebruik om mure en vloere van hutte te pleister",
+          "Beeste gebruik om lobola te betaal"
+        ]
+      },
+      {
+        emoji: "\u{1F465}", title: "Rolle",
+        facts: [
+          "Ouer mans: besluite, wet en orde",
+          "Mans: hout kerf, yster smelt, mure en skuilings bou, grond skoonmaak",
+          "Jong mans: soldate, dorpie oppas, hutte bou",
+          "Vroue: weefwerk, kos kook, stoor, ysterwerktuie gebruik om lande te skoffel en onkruid uit te trek",
+          "Jong seuns: vee oppas, vegkuns",
+          "Jong meisies: huishouding, water haal, kinders oppas"
+        ]
+      },
+      {
+        emoji: "\u{1F91D}", title: "Kultuur & Samewerking",
+        facts: [
+          "Saamgewerk om diere op te pas en water te gee",
+          "Mekaar gehelp met grond skoonmaak, onkruid, ploeg- en oeswerk",
+          "Mans het saam gejag",
+          "Nuwe aankomelinge gehelp, bv. kalwers uitgeleen",
+          "Saamgewerk om gemeenskaplike heinings op te sit en groep te beskerm"
+        ]
+      }
+    ]
+  },
+  {
+    id: "e3",
+    tab: "Tegnologie",
+    theme: "theme-e3",
+    centre: { emoji: "\u{1F528}", title: "Tegnologie", sub: "Van klip na yster" },
+    branches: [
+      {
+        emoji: "\u{1FAA8}", title: "Steentydperk vs Ystertydperk",
+        facts: [
+          "Klip \u2192 metaal (harder, sterker, makliker)",
+          "~800 NHJ ysterware in suidelike Afrika bekendgestel"
+        ]
+      },
+      {
+        emoji: "\u{1F525}", title: "Ysterwerk",
+        facts: [
+          "Erts in rotse langs strome",
+          "Vroue/kinders grawe erts",
+          "Mans smelt yster met steenkool in vuuroond ('n toegemaakte kaggel/vuurmaakplek)",
+          "Smeding: verhit, sny, hamer, slaan",
+          "Werktuie (skoffels), wapens (spiese), juweliersware"
+        ]
+      },
+      {
+        emoji: "\u{1FAD9}", title: "Erdewerk",
+        facts: [
+          "Vroue maak potte",
+          "Klei van rivieroewers",
+          "Versier met patrone terwyl nat",
+          "Gebak in oop vuur",
+          "Wanneer gebak, word die klei hard",
+          "Kook, berg kos, dra water"
+        ]
+      }
+    ]
+  }
+];
+
+let currentEenheid = 0;
+
+function buildTabs() {
+  const bar = document.getElementById("tab-bar");
+  eenhede.forEach((e, i) => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (i === 0 ? " active" : "");
+    btn.textContent = e.tab;
+    btn.onclick = () => selectEenheid(i);
+    bar.appendChild(btn);
+  });
+}
+
+function selectEenheid(idx) {
+  currentEenheid = idx;
+  const e = eenhede[idx];
+
+  // Update tabs
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+
+  // Set theme
+  const mainArea = document.getElementById("main-area");
+  mainArea.className = e.theme;
+
+  // Centre bubble
+  const bubble = document.getElementById("centre-bubble");
+  bubble.classList.remove("show");
+  document.getElementById("connector").classList.remove("show");
+
+  setTimeout(() => {
+    document.getElementById("bubble-emoji").textContent = e.centre.emoji;
+    document.getElementById("bubble-title").textContent = e.centre.title;
+    document.getElementById("bubble-sub").textContent = e.centre.sub;
+    bubble.classList.add("show");
+  }, 150);
+
+  setTimeout(() => {
+    document.getElementById("connector").classList.add("show");
+  }, 400);
+
+  // Build branches
+  const grid = document.getElementById("branch-grid");
+  grid.innerHTML = "";
+  e.branches.forEach((b, i) => {
+    const card = document.createElement("div");
+    card.className = "branch-card";
+    card.onclick = () => toggleBranch(card);
+
+    let factsHTML = '<ul class="leaf-list">';
+    b.facts.forEach(f => { factsHTML += "<li>" + f + "</li>"; });
+    factsHTML += "</ul>";
+
+    card.innerHTML =
+      '<div class="branch-header">' +
+        '<span class="branch-emoji">' + b.emoji + '</span>' +
+        '<span class="branch-title">' + b.title + '</span>' +
+        '<span class="branch-arrow">\u25BC</span>' +
+      '</div>' +
+      '<div class="branch-body"><hr>' + factsHTML + '</div>';
+
+    grid.appendChild(card);
+
+    // Staggered entrance
+    setTimeout(() => card.classList.add("show"), 500 + i * 100);
+  });
+
+  document.getElementById("hint-text").style.display = "block";
+}
+
+function toggleBranch(card) {
+  const wasExpanded = card.classList.contains("expanded");
+  // Collapse all
+  document.querySelectorAll(".branch-card.expanded").forEach(c => c.classList.remove("expanded"));
+  // Expand clicked (if not already open)
+  if (!wasExpanded) {
+    card.classList.add("expanded");
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 100);
+  }
+  document.getElementById("hint-text").style.display = "none";
+}
+
+buildTabs();
+selectEenheid(0);
+</script>
+</body>
+</html>

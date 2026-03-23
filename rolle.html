@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rolle in die Boeregemeenskap — Interaktiewe Diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5efe6;
+    font-family: 'Nunito', sans-serif;
+    color: #3a2a1a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* TOP NAV */
+  .top-nav {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.5rem 0.8rem;
+    background: #4a2a0a;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .top-nav a {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #e8d8b8;
+    text-decoration: none;
+    padding: 0.35rem 0.8rem;
+    border-radius: 14px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .top-nav a:hover { background: rgba(255,255,255,0.12); }
+  .top-nav a.active {
+    background: #c8860a;
+    color: #fff;
+  }
+
+  header {
+    background: linear-gradient(135deg, #5a3a1a, #7a5a2a);
+    color: #faf0e0;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #c8860a;
+  }
+  header h1 { font-size: 1.3rem; font-weight: 800; }
+  header p { font-size: 0.75rem; opacity: 0.7; margin-top: 0.2rem; }
+
+  /* MODE TABS */
+  .mode-bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    background: #efe5d5;
+    border-bottom: 2px solid #e0d0b0;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .mode-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    border: 2px solid #b09060;
+    background: #fff;
+    color: #5a3a1a;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .mode-btn:hover { background: #f5edd5; }
+  .mode-btn.active {
+    background: #c8860a;
+    color: #fff;
+    border-color: #c8860a;
+  }
+
+  main {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 1.2rem;
+  }
+
+  /* ===== VILLAGE LAYOUT ===== */
+  .explore-section { display: block; }
+
+  .village-intro {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #7a6a4a;
+    margin-bottom: 1rem;
+  }
+
+  .village-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 1.2rem;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Central chief */
+  .role-bubble {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border: 3px solid #c8860a;
+    background: linear-gradient(145deg, #fff8e8, #f5edd5);
+    z-index: 2;
+    text-align: center;
+  }
+  .role-bubble:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 25px rgba(200,134,10,0.35);
+  }
+  .role-bubble.active {
+    border-color: #5a9a3a;
+    background: linear-gradient(145deg, #e8f5e0, #d8ecd0);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(90,154,58,0.4);
+    animation: none;
+  }
+  .role-bubble.discovered {
+    border-color: #5a9a3a;
+    background: linear-gradient(145deg, #eaf7e2, #ddefd5);
+  }
+  .role-bubble .emoji { font-size: 1.8rem; line-height: 1; }
+  .role-bubble .label {
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: #5a3a1a;
+    margin-top: 0.15rem;
+    line-height: 1.1;
+  }
+
+  .role-bubble.center-role {
+    width: 22%;
+    height: 22%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    border-width: 4px;
+    animation: chiefGlow 2.5s ease-in-out infinite;
+  }
+  .role-bubble.center-role:hover { transform: translate(-50%, -50%) scale(1.08); }
+  .role-bubble.center-role.active { transform: translate(-50%, -50%) scale(1.1); animation: none; }
+
+  @keyframes chiefGlow {
+    0%, 100% { box-shadow: 0 4px 15px rgba(200,134,10,0.2); }
+    50% { box-shadow: 0 4px 25px rgba(200,134,10,0.5); }
+  }
+
+  .role-bubble.orbit {
+    width: 17%;
+    height: 17%;
+    animation: orbitPulse 2.5s ease-in-out infinite;
+  }
+  .role-bubble.orbit:hover { transform: scale(1.08); }
+  .role-bubble.orbit.active { animation: none; }
+
+  @keyframes orbitPulse {
+    0%, 100% { box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+    50% { box-shadow: 0 3px 18px rgba(200,134,10,0.3); }
+  }
+
+  /* Connecting lines via SVG */
+  .village-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .village-lines line {
+    stroke: #c8a860;
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    opacity: 0.4;
+  }
+
+  /* Fence ring */
+  .village-fence {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    border: 3px dashed #c8a860;
+    opacity: 0.25;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* INFO PANEL */
+  .info-panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 2px solid #e0d0b0;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    min-height: 120px;
+    transition: border-color 0.3s;
+  }
+  .info-panel.active { border-color: #c8860a; }
+
+  .info-empty {
+    text-align: center;
+    color: #a09080;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 2rem;
+  }
+
+  .info-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.6rem;
+  }
+  .info-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    animation: iconBounce 0.5s ease;
+  }
+  @keyframes iconBounce {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .info-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #5a3a1a;
+  }
+  .info-subtitle {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8a7a5a;
+  }
+
+  .info-desc {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    background: linear-gradient(135deg, #faf5ee, #f5edd5);
+    border-radius: 10px;
+    border-left: 4px solid #c8860a;
+  }
+
+  .info-responsibilities {
+    margin-bottom: 0.6rem;
+  }
+  .info-responsibilities h4 {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #7a5a2a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+  }
+  .info-responsibilities ul {
+    list-style: none;
+    padding: 0;
+  }
+  .info-responsibilities li {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 0.6rem;
+    margin-bottom: 0.3rem;
+    background: #faf8f0;
+    border-radius: 8px;
+    border-left: 3px solid #d8b860;
+    line-height: 1.4;
+  }
+  .info-responsibilities li::before {
+    content: "• ";
+    color: #c8860a;
+    font-weight: 800;
+  }
+
+  .info-mnemonic {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.6rem 0.8rem;
+    background: linear-gradient(135deg, #e8f5e0, #d8ecd0);
+    border-radius: 10px;
+    border-left: 4px solid #5a9a3a;
+    color: #3a6a1a;
+  }
+  .info-mnemonic .mnem-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+    margin-bottom: 0.2rem;
+  }
+
+  /* PROGRESS */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .prog-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e0d5c0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .prog-dot.found {
+    background: #5a9a3a;
+    color: #fff;
+    font-size: 0.85rem;
+  }
+  .prog-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #8a7a5a;
+  }
+
+  /* ===== MNEMONIC MODE ===== */
+  .mnem-section { display: none; }
+
+  .mnem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .mnem-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 0.8rem 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid #c8860a;
+  }
+  .mnem-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .mnem-card-emoji { font-size: 1.4rem; }
+  .mnem-card-title { font-size: 0.8rem; font-weight: 800; color: #5a3a1a; }
+  .mnem-card-desc {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6a5a3a;
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+  .mnem-card-trick {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #3a6a1a;
+    background: #e8f5e0;
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    line-height: 1.3;
+  }
+
+  .mnem-song {
+    background: linear-gradient(135deg, #fff8e0, #f5edd5);
+    border: 2px solid #c8860a;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .mnem-song h3 {
+    font-size: 1rem;
+    color: #5a3a1a;
+    margin-bottom: 0.6rem;
+  }
+  .mnem-song .verse {
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.8;
+    color: #5a3a1a;
+  }
+  .mnem-song .verse .highlight {
+    color: #c8860a;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+  }
+
+  /* ===== QUIZ MODE ===== */
+  .quiz-section { display: none; }
+
+  .quiz-question {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #5a3a1a;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  .quiz-prompt {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .quiz-hint {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #8a7a5a;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    max-width: 600px;
+    margin: 0 auto 1.2rem;
+  }
+  .quiz-opt {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 2px solid #d0c0a0;
+    background: #fff;
+    color: #3a2a1a;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .quiz-opt:hover { border-color: #c8860a; background: #faf5ee; }
+  .quiz-opt.correct {
+    background: #d8f0c8;
+    border-color: #5a9a3a;
+    color: #2a5a0a;
+  }
+  .quiz-opt.wrong {
+    background: #f5d0c0;
+    border-color: #d05030;
+    color: #8a2010;
+  }
+  .quiz-opt:disabled { cursor: default; opacity: 0.7; }
+
+  .quiz-feedback {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    min-height: 1.5rem;
+  }
+
+  .quiz-score {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .quiz-score-bar {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+  }
+  .score-pip {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e0d5c0;
+    transition: all 0.3s;
+  }
+  .score-pip.right { background: #5a9a3a; }
+  .score-pip.wrong-pip { background: #d05030; }
+
+  .quiz-next-btn {
+    display: block;
+    margin: 0 auto;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.7rem 2rem;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #c8860a, #e8b040);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 10px rgba(200,134,10,0.3);
+  }
+  .quiz-next-btn:hover { transform: translateY(-1px); }
+
+  .quiz-result {
+    text-align: center;
+    display: none;
+  }
+  .quiz-result.show { display: block; }
+  .result-emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+  .result-score { font-size: 1.3rem; font-weight: 800; color: #5a3a1a; }
+  .result-msg { font-size: 0.9rem; font-weight: 600; color: #6a5a3a; margin: 0.5rem 0 1rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .village-wrap { max-width: 350px; }
+    .role-bubble .emoji { font-size: 1.3rem; }
+    .role-bubble .label { font-size: 0.5rem; }
+    .mnem-grid { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.1rem; }
+    .top-nav a { font-size: 0.65rem; padding: 0.3rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <a href="flitskaarte.html">&#x1F0CF; Flitskaarte</a>
+  <a href="breinkaart.html">&#x1F9E0; Breinkaart</a>
+  <a href="vergelyk.html">&#x2696;&#xFE0F; Vergelyk</a>
+  <a href="prosesse.html">&#x1F504; Prosesse</a>
+  <a href="rolle.html" class="active">&#x1F465; Rolle</a>
+</nav>
+
+<header>
+  <h1>&#x1F3E0; Rolle in die Boeregemeenskap</h1>
+  <p>Graad 5 &bull; Geskiedenis &bull; Kwartaal 2</p>
+</header>
+
+<!-- MODE TABS -->
+<div class="mode-bar">
+  <button class="mode-btn active" onclick="switchMode('explore')">&#x1F50D; Ontdek</button>
+  <button class="mode-btn" onclick="switchMode('mnem')">&#x1F4A1; Onthou-truuks</button>
+  <button class="mode-btn" onclick="switchMode('quiz')">&#x1F3AF; Toets Jouself</button>
+</div>
+
+<main>
+
+  <!-- ===== EXPLORE MODE ===== -->
+  <section class="explore-section" id="exploreSection">
+    <p class="village-intro">&#x1F447; Klik op elke rol in die dorpie om meer te leer!</p>
+
+    <!-- Progress dots -->
+    <div class="progress-row" id="progressRow"></div>
+
+    <!-- VILLAGE DIAGRAM -->
+    <div class="village-wrap" id="villageWrap">
+      <!-- Fence ring -->
+      <div class="village-fence"></div>
+
+      <!-- SVG connecting lines -->
+      <svg class="village-lines" id="villageLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+
+      <!-- Bubbles placed by JS -->
+    </div>
+
+    <!-- INFO PANEL -->
+    <div class="info-panel" id="infoPanel">
+      <div class="info-empty" id="infoEmpty">
+        &#x1F446; Klik op 'n rol hierbo om inligting te sien
+      </div>
+      <div id="infoContent" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- ===== MNEMONIC MODE ===== -->
+  <section class="mnem-section" id="mnemSection">
+    <div class="mnem-grid" id="mnemGrid"></div>
+
+    <div class="mnem-song">
+      <h3>&#x1F3B5; Onthou-liedjie</h3>
+      <div class="verse">
+        <span class="highlight">Hoofman</span> regeer, met <span class="highlight">ouer mans</span> naby,<br>
+        <span class="highlight">Mans</span> maak werktuie, sterk en vry.<br>
+        <span class="highlight">Jong mans</span> beskerm die dorpie klein,<br>
+        <span class="highlight">Vroue</span> kook en stoor so fyn.<br>
+        <span class="highlight">Seuns</span> pas beeste in die veld,<br>
+        <span class="highlight">Meisies</span> help hul ma's — wat 'n held!
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ MODE ===== -->
+  <section class="quiz-section" id="quizSection">
+    <div id="quizActive">
+      <div class="quiz-score" id="quizScore"></div>
+      <div class="quiz-prompt" id="quizPrompt"></div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-hint" id="quizHint"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next-btn" id="quizNextBtn" style="display:none;" onclick="nextQuestion()">Volgende &#x27A1;&#xFE0F;</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <button class="quiz-next-btn" onclick="startQuiz()">&#x1F504; Probeer Weer</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ===== DATA =====
+const roles = [
+  {
+    id: 'hoofman',
+    emoji: '\u{1F451}',
+    title: 'DIE HOOFMAN',
+    subtitle: 'The Chief',
+    desc: 'Die rykste man met die meeste beeste. Hy neem besluite saam met ander ryk mans en beheer kos en berging van saad.',
+    responsibilities: [
+      'Kos voorsien in tye van hongersnood',
+      'Sorg vir weduwees en hulpeloses',
+      'Beeste leen aan armes',
+      'Besoekers verwelkom',
+      'Beheer kos en berging van saad'
+    ],
+    mnemonic: 'Die Hoofman is soos die SKOOLHOOF \u2014 hy moet sorg dat ALMAL OK is!',
+    center: true
+  },
+  {
+    id: 'ouermans',
+    emoji: '\u{1F474}',
+    title: 'OUER MANS',
+    subtitle: 'Elder Men',
+    desc: 'Hulle het besluite geneem en wet en orde toegepas. Hulle was die "raad" wat saam met die hoofman regeer het.',
+    responsibilities: [
+      'Besluite geneem',
+      'Wet en orde toegepas',
+      'As raad saam met die hoofman regeer'
+    ],
+    mnemonic: 'OUPA\'s maak die RE\u00cbLS \u2014 hulle is die WISE GUYS!'
+  },
+  {
+    id: 'mans',
+    emoji: '\u{1F4AA}',
+    title: 'MANS',
+    subtitle: 'Men',
+    desc: 'Die mans het hout gekerf, yster gesmelt en werktuie en wapens gemaak. Hulle het ook mure en skuilings gebou en die grond skoongemaak.',
+    responsibilities: [
+      'Hout gekerf',
+      'Yster gesmelt',
+      'Werktuie soos skoffels en wapens soos spiese gemaak',
+      'Mure en skuilings gebou',
+      'Die grond skoongemaak'
+    ],
+    mnemonic: 'MANS = MAAK dinge \u2014 hout, yster, werktuie!'
+  },
+  {
+    id: 'jongmans',
+    emoji: '\u{2694}\uFE0F',
+    title: 'JONG MANS',
+    subtitle: 'Young Men',
+    desc: 'Hulle is as soldate opgelei en het die dorpie opgepas en beskerm. Hulle het ook hutte gebou.',
+    responsibilities: [
+      'As soldate opgelei',
+      'Die dorpie opgepas en beskerm',
+      'Hutte gebou'
+    ],
+    mnemonic: 'Jong mans is die ARMY \u2014 hulle BESKERM en BOU!'
+  },
+  {
+    id: 'vroue',
+    emoji: '\u{1F469}\u200D\u{1F373}',
+    title: 'VROUE',
+    subtitle: 'Women',
+    desc: 'Die vroue het weefwerk en naaldwerk gedoen, kos gekook, en kos in kleipotte en glashouers gestoor. Hulle het ook potte van klei gemaak en ysterwerktuie gebruik om die lande te skoffel en onkruid uit te trek.',
+    responsibilities: [
+      'Weefwerk en naaldwerk gedoen',
+      'Kos gekook',
+      'Kos in kleipotte en glashouers gestoor',
+      'Potte gemaak van klei',
+      'Ysterwerktuie gebruik om die lande te skoffel en onkruid uit te trek'
+    ],
+    mnemonic: 'VROUE = VOEDING \u2014 hulle kook, stoor en versier!'
+  },
+  {
+    id: 'jongseuns',
+    emoji: '\u{1F466}',
+    title: 'JONG SEUNS',
+    subtitle: 'Young Boys',
+    desc: 'Die jong seuns het die vee opgepas en vaardighede soos die vegkuns aangeleer.',
+    responsibilities: [
+      'Die vee opgepas',
+      'Vaardighede soos vegkuns aangeleer'
+    ],
+    mnemonic: 'Seuns pas BEESTE op \u2014 hulle leer ook om STERK te wees!'
+  },
+  {
+    id: 'jongmeisies',
+    emoji: '\u{1F467}',
+    title: 'JONG MEISIES',
+    subtitle: 'Young Girls',
+    desc: 'Die jong meisies het geleer hoe om \'n huishouding te bestuur deur hul ma\'s te help.',
+    responsibilities: [
+      'Geleer hoe om \'n huishouding te bestuur',
+      'Water gaan haal',
+      'Gesaaides fyngemaal',
+      'Skoongemaak',
+      'Gehelp om jonger kinders op te pas'
+    ],
+    mnemonic: 'Meisies is MA SE HELPERS \u2014 hulle leer alles van MAMMA!'
+  }
+];
+
+// Orbit positions (percentage from top-left for 6 outer roles)
+const orbitPositions = [
+  { left: 50, top: 8 },     // top center
+  { left: 86, top: 28 },    // top right
+  { left: 86, top: 68 },    // bottom right
+  { left: 50, top: 88 },    // bottom center
+  { left: 14, top: 68 },    // bottom left
+  { left: 14, top: 28 },    // top left
+];
+
+let discovered = new Set();
+let activeRole = null;
+
+// ===== BUILD VILLAGE =====
+function buildVillage() {
+  const wrap = document.getElementById('villageWrap');
+  const svg = document.getElementById('villageLines');
+  let svgContent = '';
+
+  roles.forEach((role, i) => {
+    const bubble = document.createElement('div');
+    bubble.className = 'role-bubble ' + (role.center ? 'center-role' : 'orbit');
+    bubble.id = 'bubble-' + role.id;
+    bubble.innerHTML = '<span class="emoji">' + role.emoji + '</span><span class="label">' + role.title + '</span>';
+    bubble.onclick = () => selectRole(role.id);
+
+    if (!role.center) {
+      const pos = orbitPositions[i - 1];
+      bubble.style.left = pos.left + '%';
+      bubble.style.top = pos.top + '%';
+      bubble.style.transform = 'translate(-50%, -50%)';
+
+      // Draw line from center to this bubble
+      svgContent += '<line x1="50" y1="50" x2="' + pos.left + '" y2="' + pos.top + '"/>';
+    }
+
+    wrap.appendChild(bubble);
+  });
+
+  svg.innerHTML = svgContent;
+
+  // Build progress dots
+  buildProgress();
+}
+
+function buildProgress() {
+  const row = document.getElementById('progressRow');
+  row.innerHTML = '<span class="prog-label">Ontdek: </span>';
+  roles.forEach(role => {
+    const dot = document.createElement('span');
+    dot.className = 'prog-dot' + (discovered.has(role.id) ? ' found' : '');
+    dot.id = 'prog-' + role.id;
+    dot.textContent = discovered.has(role.id) ? '\u2713' : role.emoji;
+    dot.onclick = () => selectRole(role.id);
+    row.appendChild(dot);
+  });
+  const countSpan = document.createElement('span');
+  countSpan.className = 'prog-label';
+  countSpan.textContent = discovered.size + '/' + roles.length;
+  row.appendChild(countSpan);
+}
+
+function selectRole(id) {
+  const role = roles.find(r => r.id === id);
+  if (!role) return;
+
+  // Update active states
+  document.querySelectorAll('.role-bubble').forEach(b => b.classList.remove('active'));
+  const bubble = document.getElementById('bubble-' + id);
+  bubble.classList.add('active');
+
+  // Mark discovered
+  if (!discovered.has(id)) {
+    discovered.add(id);
+    bubble.classList.add('discovered');
+    buildProgress();
+  }
+
+  activeRole = id;
+
+  // Build info panel
+  const panel = document.getElementById('infoPanel');
+  panel.classList.add('active');
+  document.getElementById('infoEmpty').style.display = 'none';
+  const content = document.getElementById('infoContent');
+  content.style.display = 'block';
+
+  let respHTML = '';
+  role.responsibilities.forEach(r => {
+    respHTML += '<li>' + r + '</li>';
+  });
+
+  content.innerHTML = '' +
+    '<div class="info-header">' +
+      '<span class="info-icon">' + role.emoji + '</span>' +
+      '<div><div class="info-title">' + role.title + '</div><div class="info-subtitle">' + role.subtitle + '</div></div>' +
+    '</div>' +
+    '<div class="info-desc">' + role.desc + '</div>' +
+    '<div class="info-responsibilities">' +
+      '<h4>Verantwoordelikhede</h4>' +
+      '<ul>' + respHTML + '</ul>' +
+    '</div>' +
+    '<div class="info-mnemonic">' +
+      '<div class="mnem-label">\u{1F4A1} Onthou-truuk</div>' +
+      role.mnemonic +
+    '</div>';
+
+  // Check if all discovered
+  if (discovered.size === roles.length) {
+    setTimeout(() => {
+      if (discovered.size === roles.length && !document.getElementById('allFoundMsg')) {
+        const msg = document.createElement('div');
+        msg.id = 'allFoundMsg';
+        msg.style.cssText = 'text-align:center;padding:0.8rem;background:#d8f0c8;border-radius:12px;font-weight:700;color:#2a5a0a;margin-top:0.8rem;font-size:0.9rem;';
+        msg.innerHTML = '\u{1F389} Uitstekend! Jy het al ' + roles.length + ' rolle ontdek! Probeer nou die Toets!';
+        panel.appendChild(msg);
+      }
+    }, 400);
+  }
+}
+
+// ===== MNEMONIC MODE =====
+function buildMnemonics() {
+  const grid = document.getElementById('mnemGrid');
+  grid.innerHTML = '';
+  roles.forEach(role => {
+    const card = document.createElement('div');
+    card.className = 'mnem-card';
+    card.innerHTML = '' +
+      '<div class="mnem-card-header">' +
+        '<span class="mnem-card-emoji">' + role.emoji + '</span>' +
+        '<span class="mnem-card-title">' + role.title + '</span>' +
+      '</div>' +
+      '<div class="mnem-card-desc">' + role.subtitle + '</div>' +
+      '<div class="mnem-card-trick">\u{1F4A1} ' + role.mnemonic + '</div>';
+    grid.appendChild(card);
+  });
+}
+
+// ===== QUIZ MODE =====
+const quizQuestions = [
+  {
+    q: 'Wie was die rykste man met die meeste beeste?',
+    emoji: '\u{1F451}',
+    options: ['Die Hoofman', 'Ouer Mans', 'Mans', 'Jong Mans'],
+    answer: 0
+  },
+  {
+    q: 'Wie het besluite geneem en wet en orde toegepas?',
+    emoji: '\u{1F474}',
+    options: ['Jong Seuns', 'Ouer Mans', 'Vroue', 'Die Hoofman'],
+    answer: 1
+  },
+  {
+    q: 'Wie het hout gekerf en yster gesmelt?',
+    emoji: '\u{1F4AA}',
+    options: ['Jong Mans', 'Vroue', 'Mans', 'Ouer Mans'],
+    answer: 2
+  },
+  {
+    q: 'Wie is as soldate opgelei en het die dorpie beskerm?',
+    emoji: '\u{2694}\uFE0F',
+    options: ['Mans', 'Die Hoofman', 'Jong Seuns', 'Jong Mans'],
+    answer: 3
+  },
+  {
+    q: 'Wie het kos gekook en in kleipotte gestoor?',
+    emoji: '\u{1F469}\u200D\u{1F373}',
+    options: ['Jong Meisies', 'Vroue', 'Ouer Mans', 'Die Hoofman'],
+    answer: 1
+  },
+  {
+    q: 'Wie het die vee opgepas?',
+    emoji: '\u{1F466}',
+    options: ['Mans', 'Jong Mans', 'Jong Seuns', 'Ouer Mans'],
+    answer: 2
+  },
+  {
+    q: 'Wie het geleer om \'n huishouding te bestuur deur hul ma\'s te help?',
+    emoji: '\u{1F467}',
+    options: ['Vroue', 'Jong Seuns', 'Die Hoofman', 'Jong Meisies'],
+    answer: 3
+  },
+  {
+    q: 'Wie moes sorg vir weduwees en hulpeloses?',
+    emoji: '\u{1F451}',
+    options: ['Ouer Mans', 'Mans', 'Die Hoofman', 'Vroue'],
+    answer: 2
+  },
+  {
+    q: 'Wie het hutte gebou?',
+    emoji: '\u{2694}\uFE0F',
+    options: ['Mans', 'Jong Mans', 'Jong Seuns', 'Die Hoofman'],
+    answer: 1
+  },
+  {
+    q: 'Wie het water gaan haal en gesaaides fyngemaal?',
+    emoji: '\u{1F467}',
+    options: ['Vroue', 'Jong Meisies', 'Jong Seuns', 'Mans'],
+    answer: 1
+  },
+  {
+    q: 'Wie het potte gemaak van klei?',
+    emoji: '\u{1F469}\u200D\u{1F373}',
+    options: ['Jong Meisies', 'Ouer Mans', 'Vroue', 'Die Hoofman'],
+    answer: 2
+  },
+  {
+    q: 'Wie het weefwerk en naaldwerk gedoen?',
+    emoji: '\u{1F469}\u200D\u{1F373}',
+    options: ['Jong Meisies', 'Vroue', 'Mans', 'Jong Mans'],
+    answer: 1
+  },
+  {
+    q: 'Wie het vaardighede soos die vegkuns aangeleer?',
+    emoji: '\u{1F466}',
+    options: ['Jong Seuns', 'Mans', 'Jong Mans', 'Ouer Mans'],
+    answer: 0
+  },
+  {
+    q: 'Wie het beeste aan armes geleen?',
+    emoji: '\u{1F451}',
+    options: ['Ouer Mans', 'Mans', 'Vroue', 'Die Hoofman'],
+    answer: 3
+  }
+];
+
+let quizOrder = [];
+let quizIndex = 0;
+let quizCorrect = 0;
+let quizTotal = 10;
+let quizAnswered = false;
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  quizOrder = shuffleArray(quizQuestions).slice(0, quizTotal);
+  quizIndex = 0;
+  quizCorrect = 0;
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('quizActive').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion() {
+  quizAnswered = false;
+  const q = quizOrder[quizIndex];
+  document.getElementById('quizPrompt').textContent = q.emoji;
+  document.getElementById('quizQuestion').textContent = 'Vraag ' + (quizIndex + 1) + ' van ' + quizTotal + ': ' + q.q;
+  document.getElementById('quizHint').textContent = '';
+  document.getElementById('quizFeedback').innerHTML = '';
+  document.getElementById('quizNextBtn').style.display = 'none';
+
+  // Score pips
+  let pipsHTML = '';
+  for (let i = 0; i < quizTotal; i++) {
+    let cls = 'score-pip';
+    if (i < quizIndex) {
+      // Already answered — we track via data
+    }
+    pipsHTML += '<span class="score-pip" id="pip' + i + '"></span>';
+  }
+  document.getElementById('quizScore').innerHTML = '<div class="quiz-score-bar">' + pipsHTML + '</div>';
+
+  // Build options
+  const optDiv = document.getElementById('quizOptions');
+  optDiv.innerHTML = '';
+  q.options.forEach((opt, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => answerQuiz(oi);
+    optDiv.appendChild(btn);
+  });
+}
+
+function answerQuiz(chosen) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = quizOrder[quizIndex];
+  const btns = document.querySelectorAll('.quiz-opt');
+  const pip = document.getElementById('pip' + quizIndex);
+
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    if (i === chosen && chosen !== q.answer) btn.classList.add('wrong');
+  });
+
+  if (chosen === q.answer) {
+    quizCorrect++;
+    document.getElementById('quizFeedback').innerHTML = '<span style="color:#2a5a0a;">\u2705 Korrek!</span>';
+    if (pip) pip.classList.add('right');
+  } else {
+    document.getElementById('quizFeedback').innerHTML = '<span style="color:#8a2010;">\u274C Verkeerd! Die antwoord is: ' + q.options[q.answer] + '</span>';
+    if (pip) pip.classList.add('wrong-pip');
+  }
+
+  if (quizIndex < quizTotal - 1) {
+    document.getElementById('quizNextBtn').style.display = 'block';
+  } else {
+    setTimeout(showResult, 1200);
+  }
+}
+
+function nextQuestion() {
+  quizIndex++;
+  showQuestion();
+}
+
+function showResult() {
+  document.getElementById('quizActive').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.classList.add('show');
+
+  const pct = Math.round((quizCorrect / quizTotal) * 100);
+  let emoji, msg;
+  if (pct === 100) { emoji = '\u{1F3C6}'; msg = 'Perfek! Jy ken al die rolle!'; }
+  else if (pct >= 80) { emoji = '\u{1F31F}'; msg = 'Uitstekend! Jy ken die gemeenskap baie goed!'; }
+  else if (pct >= 60) { emoji = '\u{1F44D}'; msg = 'Goed gedoen! Oefen nog \'n bietjie.'; }
+  else if (pct >= 40) { emoji = '\u{1F4AA}'; msg = 'Nie sleg nie! Gaan terug na Ontdek-modus om meer te leer.'; }
+  else { emoji = '\u{1F4DA}'; msg = 'Hou aan oefen! Gebruik die Onthou-truuks om te help.'; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultScore').textContent = quizCorrect + ' uit ' + quizTotal + ' (' + pct + '%)';
+  document.getElementById('resultMsg').textContent = msg;
+}
+
+// ===== MODE SWITCHING =====
+function switchMode(mode) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.explore-section').style.display = mode === 'explore' ? 'block' : 'none';
+  document.querySelector('.mnem-section').style.display = mode === 'mnem' ? 'block' : 'none';
+  document.querySelector('.quiz-section').style.display = mode === 'quiz' ? 'block' : 'none';
+
+  const btns = document.querySelectorAll('.mode-btn');
+  if (mode === 'explore') btns[0].classList.add('active');
+  if (mode === 'mnem') btns[1].classList.add('active');
+  if (mode === 'quiz') btns[2].classList.add('active');
+
+  if (mode === 'quiz') startQuiz();
+}
+
+// ===== INIT =====
+buildVillage();
+buildMnemonics();
+</script>
+
+</body>
+</html>

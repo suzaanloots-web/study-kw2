@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graad 5 Geskiedenis — Flitskaarte · Kwartaal 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f5efe6;
+    font-family: 'Nunito', sans-serif;
+    color: #3a2a1a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* TOP BAR */
+  #top-bar {
+    background: linear-gradient(135deg, #5a3a1a, #7a5a2a);
+    color: #faf0e0;
+    padding: 0.6rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #c8860a;
+  }
+
+  .level-badge {
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .xp-container {
+    flex: 1;
+    min-width: 120px;
+    max-width: 300px;
+  }
+
+  .xp-label {
+    font-size: 0.65rem;
+    color: #c0a870;
+    margin-bottom: 2px;
+  }
+
+  .xp-bar-outer {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    height: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .xp-bar-inner {
+    background: linear-gradient(90deg, #c8860a, #e8b040);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .xp-bar-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.6rem;
+    line-height: 14px;
+    font-weight: 700;
+    color: #3a2a1a;
+    text-shadow: 0 0 2px rgba(255,255,255,0.5);
+  }
+
+  .streak-badge {
+    background: rgba(255,100,0,0.3);
+    border-radius: 12px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .top-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #faf0e0;
+    border-radius: 8px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .top-btn:hover { background: rgba(255,255,255,0.25); }
+  .top-btn.active { background: rgba(200,134,10,0.4); border-color: #c8860a; }
+
+  .tool-divider {
+    color: rgba(255,255,255,0.2);
+    font-size: 0.8rem;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .tool-link {
+    background: rgba(200,134,10,0.2) !important;
+    border-color: rgba(200,134,10,0.4) !important;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tool-link:hover {
+    background: rgba(200,134,10,0.4) !important;
+  }
+
+  #master-test-btn {
+    background: rgba(220,60,60,0.25);
+    border-color: rgba(255,100,100,0.4);
+    white-space: nowrap;
+  }
+  #master-test-btn:hover { background: rgba(220,60,60,0.4); }
+  #master-test-btn.active {
+    background: rgba(220,60,60,0.5);
+    border-color: #e05050;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #5a3a1a, #7a5a2a);
+    color: #faf0e0;
+    text-align: center;
+    padding: 0.8rem 1rem;
+    border-bottom: 2px solid #c8860a;
+  }
+
+  header .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d0b880;
+    margin-bottom: 0.2rem;
+  }
+
+  header h1 {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 800;
+  }
+
+  /* NAV BAR */
+  #nav-bar {
+    background: #4a2a10;
+    border-bottom: 2px solid #c8860a;
+    padding: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    position: sticky;
+    top: 52px;
+    z-index: 99;
+  }
+
+  .nav-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    border: 1.5px solid #c8a050;
+    background: transparent;
+    color: #d8c090;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .nav-btn:hover { background: rgba(200,134,10,0.2); color: #f0d8a0; border-color: #c8860a; }
+  .nav-btn.active { background: #c8860a; color: #2a1a0a; border-color: #c8860a; }
+  .nav-btn.completed { border-color: #d8a830; }
+  .nav-btn.completed::after {
+    content: '\2713';
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    font-size: 0.6rem;
+    background: #c8860a;
+    color: white;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    text-align: center;
+  }
+
+  .nav-btn .hard-count {
+    display: inline-block;
+    background: #d05030;
+    color: white;
+    font-size: 0.55rem;
+    border-radius: 8px;
+    padding: 0 4px;
+    margin-left: 3px;
+    min-width: 14px;
+    text-align: center;
+    line-height: 14px;
+    vertical-align: middle;
+  }
+
+  /* FILTER BAR */
+  #filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: 10px;
+    border: 2px solid #8a6a2a;
+    background: white;
+    color: #5a3a1a;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .filter-btn:hover { background: #f0e8d0; border-color: #7a5a1a; }
+
+  .filter-btn.active-filter {
+    background: #d05030;
+    color: white;
+    border-color: #b03020;
+  }
+
+  .filter-btn.active-filter:hover {
+    background: #c04020;
+  }
+
+  .filter-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .filter-btn .hard-badge {
+    background: #d05030;
+    color: white;
+    font-size: 0.7rem;
+    border-radius: 8px;
+    padding: 0 6px;
+    min-width: 18px;
+    text-align: center;
+    line-height: 18px;
+  }
+
+  .filter-btn.active-filter .hard-badge {
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* COLLECTIBLE COLLECTION */
+  #animal-bar {
+    background: #faf5ee;
+    border-bottom: 2px solid #e0d0b0;
+    padding: 0.5rem 0.8rem;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  .animal-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6a5030;
+    margin-right: 0.3rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #animal-slots {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .animal-slot {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+  }
+
+  .animal-slot.discovered {
+    background: #ffffff;
+    border-color: #c8860a;
+    animation: animalPop 0.5s ease;
+  }
+
+  .animal-slot.locked {
+    filter: grayscale(1) opacity(0.3);
+  }
+
+  @keyframes animalPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  /* TIMER BAR */
+  #timer-bar-container {
+    height: 6px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0 1rem;
+    display: none;
+  }
+
+  #timer-bar-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 3px;
+    background: #c8860a;
+    transition: width 0.1s linear, background 0.3s;
+  }
+
+  /* MAIN AREA */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  #section-title {
+    text-align: center;
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    font-weight: 800;
+    color: #8a6a2a;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-bar-outer {
+    background: #e0d0b0;
+    border-radius: 8px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+  }
+
+  .progress-bar-fill {
+    background: linear-gradient(90deg, #8a6a2a, #c8860a);
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.4s;
+    width: 0%;
+  }
+
+  #progress-text {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #8a7a5a;
+    margin-bottom: 0.8rem;
+  }
+
+  /* CARD */
+  #card-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1000px;
+  }
+
+  #card-row {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    max-width: 900px;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-wrap {
+    width: 100%;
+    flex: 1;
+    max-width: 560px;
+    aspect-ratio: 5/3;
+    min-height: 200px;
+    cursor: pointer;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .card-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+
+  .card-container.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    border: 3px solid #c8860a;
+  }
+
+  .card-front {
+    background: linear-gradient(145deg, #ffffff, #faf5ee);
+    color: #3a2a1a;
+    font-size: clamp(0.9rem, 2.2vw, 1.15rem);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .card-front::before {
+    content: 'VRAAG';
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: #c8860a;
+    font-weight: 800;
+  }
+
+  .card-back {
+    background: linear-gradient(145deg, #faf0e0, #f0e8d0);
+    color: #3a2a1a;
+    transform: rotateY(180deg);
+    font-size: clamp(0.8rem, 1.8vw, 1rem);
+    line-height: 1.55;
+  }
+
+  .card-back::before {
+    content: 'ANTWOORD';
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: #8a6a2a;
+    font-weight: 800;
+  }
+
+  .card-face ul, .card-face ol {
+    text-align: left;
+    padding-left: 1.2rem;
+    margin-top: 0.3rem;
+  }
+
+  .card-face li { margin-bottom: 0.2rem; }
+
+  .tap-hint {
+    font-size: 0.6rem;
+    color: #b0a080;
+    margin-top: 0.5rem;
+  }
+
+  /* SCORE BUTTONS */
+  .score-btns {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    width: 100%;
+    max-width: 560px;
+    justify-content: center;
+  }
+
+  .score-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 0.6rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex: 1;
+    max-width: 200px;
+    position: relative;
+  }
+
+  .btn-know {
+    background: #e8f0d8;
+    border-color: #7a9a3a;
+    color: #3a5a1a;
+  }
+
+  .btn-know:hover { background: #7a9a3a; color: white; }
+
+  .btn-dunno {
+    background: #fde8e8;
+    border-color: #e05050;
+    color: #a03030;
+  }
+
+  .btn-dunno:hover { background: #e05050; color: white; }
+
+  .score-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+  }
+
+  .score-btn:disabled:hover {
+    background: inherit;
+    color: inherit;
+  }
+
+  .btn-know:disabled:hover { background: #e8f0d8; color: #3a5a1a; }
+  .btn-dunno:disabled:hover { background: #fde8e8; color: #a03030; }
+
+  .xp-preview {
+    font-size: 0.6rem;
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  /* NAV ARROWS */
+  .card-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .arrow-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #c8860a;
+    background: #faf5ee;
+    color: #8a6a2a;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrow-btn:hover:not(:disabled) { background: #c8860a; color: white; }
+  .arrow-btn:disabled { opacity: 0.3; cursor: default; }
+
+  #card-counter {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #6a5030;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-know { color: #5a8a2a; }
+  .stat-dunno { color: #d04040; }
+
+  /* XP FLOAT */
+  .xp-float {
+    position: fixed;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #c8860a;
+    pointer-events: none;
+    z-index: 200;
+    animation: floatUp 1.2s ease forwards;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(1.3); }
+  }
+
+  /* SUMMARY */
+  #summary {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .summary-card {
+    background: linear-gradient(145deg, #ffffff, #faf5ee);
+    border: 3px solid #c8860a;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .summary-card h2 {
+    font-size: 1.3rem;
+    color: #8a6a2a;
+    margin-bottom: 0.5rem;
+  }
+
+  .summary-big {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #c8860a;
+    margin: 0.5rem 0;
+  }
+
+  .summary-detail {
+    font-size: 0.85rem;
+    color: #5a4a3a;
+    margin: 0.3rem 0;
+  }
+
+  .summary-xp {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #8a6a2a;
+    margin: 0.5rem 0;
+  }
+
+  .summary-animal {
+    font-size: 2.5rem;
+    margin: 0.5rem 0;
+  }
+
+  .summary-btns {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .summary-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.5rem 1.2rem;
+    border-radius: 10px;
+    border: 2px solid;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-retry {
+    background: #e8f0d8;
+    border-color: #7a9a3a;
+    color: #3a5a1a;
+  }
+
+  .btn-retry:hover { background: #7a9a3a; color: white; }
+
+  .btn-hard-only {
+    background: #fde8e8;
+    border-color: #e05050;
+    color: #a03030;
+  }
+
+  .btn-hard-only:hover { background: #e05050; color: white; }
+
+  /* ACHIEVEMENT TOAST */
+  .toast-container {
+    position: fixed;
+    top: 60px;
+    right: 10px;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .toast {
+    background: linear-gradient(135deg, #ffffff, #faf5ee);
+    border: 2px solid #c8860a;
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: slideIn 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+    max-width: 280px;
+    font-size: 0.8rem;
+  }
+
+  .toast-title {
+    font-weight: 800;
+    color: #8a6a2a;
+  }
+
+  .toast-desc {
+    font-size: 0.7rem;
+    color: #6a5a3a;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes fadeOut {
+    to { opacity: 0; transform: translateX(50px); }
+  }
+
+  /* ACHIEVEMENT PANEL */
+  #badge-panel {
+    max-width: 700px;
+    margin: 0.5rem auto;
+    padding: 0 1rem;
+  }
+
+  .badge-toggle {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #e8dcc8;
+    border: 2px solid #c8860a;
+    border-radius: 10px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    color: #6a5030;
+    width: 100%;
+    text-align: left;
+    transition: background 0.2s;
+  }
+
+  .badge-toggle:hover { background: #d8c8a8; }
+
+  .badge-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+
+  .badge-grid.open { display: grid; }
+
+  .badge-item {
+    background: #f0e8d8;
+    border: 2px solid #d0c0a0;
+    border-radius: 10px;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.7rem;
+    transition: all 0.3s;
+  }
+
+  .badge-item.earned {
+    border-color: #c8860a;
+    background: linear-gradient(145deg, #ffffff, #faf5ee);
+  }
+
+  .badge-item.locked {
+    opacity: 0.4;
+    filter: grayscale(0.5);
+  }
+
+  .badge-emoji {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .badge-name {
+    font-weight: 800;
+    color: #6a5030;
+  }
+
+  /* RESET BTN */
+  .reset-area {
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .reset-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: transparent;
+    border: 1px solid #b0a080;
+    border-radius: 8px;
+    padding: 0.3rem 0.8rem;
+    color: #8a7a5a;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover { background: #d05030; color: white; border-color: #d05030; }
+
+  /* CONFETTI CANVAS */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 400;
+  }
+
+  /* LEVEL UP OVERLAY */
+  .level-up-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 350;
+    animation: fadeInOverlay 0.3s ease;
+  }
+
+  .level-up-box {
+    background: linear-gradient(145deg, #ffffff, #faf5ee);
+    border: 4px solid #c8860a;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    animation: popIn 0.4s ease;
+    max-width: 320px;
+  }
+
+  .level-up-box h2 {
+    color: #c8860a;
+    font-size: 1.5rem;
+  }
+
+  .level-up-emoji {
+    font-size: 3rem;
+    margin: 0.5rem 0;
+  }
+
+  .level-up-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #8a6a2a;
+  }
+
+  @keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+  /* KEYBOARD HINTS */
+  .kb-hints {
+    text-align: center;
+    font-size: 0.6rem;
+    color: #b0a080;
+    padding: 0.3rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    #top-bar {
+      padding: 0.3rem 0.5rem;
+      gap: 0.3rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .level-badge { font-size: 0.7rem; padding: 0.2rem 0.45rem; }
+    .streak-badge { font-size: 0.7rem; padding: 0.2rem 0.45rem; }
+    .xp-container { min-width: 80px; max-width: 120px; }
+    .top-btn { font-size: 0.6rem; padding: 0.2rem 0.35rem; white-space: nowrap; }
+    #master-test-btn .master-label { display: none; }
+    .tool-label { display: none; }
+    .tool-divider { display: none; }
+
+    header { padding: 0.5rem 0.8rem; }
+    header h1 { font-size: 0.95rem; }
+    header .label { font-size: 0.55rem; }
+
+    #nav-bar {
+      padding: 0.35rem 0.5rem;
+      gap: 0.25rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
+    }
+    .nav-btn { font-size: 0.58rem; padding: 0.25rem 0.55rem; white-space: nowrap; flex-shrink: 0; }
+
+    #animal-bar { padding: 0.3rem 0.5rem; gap: 0.3rem; }
+    .animal-label { font-size: 0.65rem; }
+    .animal-slot { width: 32px; height: 32px; }
+    .animal-slot .animal-emoji { font-size: 1.15rem; }
+
+    main { padding: 0.5rem; max-width: 100%; }
+    #card-row { flex-direction: column; gap: 0.5rem; }
+    .card-wrap { min-height: 160px; aspect-ratio: auto; }
+    .card-face { padding: 1rem; }
+    .score-btn { font-size: 0.8rem; padding: 0.5rem 0.8rem; }
+  }
+
+  @media (max-width: 380px) {
+    .xp-container { min-width: 60px; max-width: 90px; }
+    .card-wrap { min-height: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="top-bar">
+  <div class="level-badge" id="level-badge">📜 Leerling</div>
+  <div class="xp-container">
+    <div class="xp-label" id="xp-label">0 / 100 XP</div>
+    <div class="xp-bar-outer">
+      <div class="xp-bar-inner" id="xp-bar"></div>
+      <div class="xp-bar-text" id="xp-bar-text">0 XP</div>
+    </div>
+  </div>
+  <div class="streak-badge" id="streak-badge">🔥 0</div>
+  <button class="top-btn" id="timer-btn" onclick="toggleTimer()">⏱ Af</button>
+  <button class="top-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
+  <button class="top-btn" id="master-test-btn" onclick="loadMasterTest()" title="Hersien alle moeilike kaarte van alle sessies">📝 <span class="master-label">Toets </span>(<span id="master-count">0</span>)</button>
+  <span class="tool-divider">│</span>
+  <a href="breinkaart.html" class="top-btn tool-link" title="Breinkaart">🧠 <span class="tool-label">Breinkaart</span></a>
+  <a href="vergelyk.html" class="top-btn tool-link" title="Vergelyking">⚖️ <span class="tool-label">Vergelyk</span></a>
+  <a href="prosesse.html" class="top-btn tool-link" title="Prosesse">🔄 <span class="tool-label">Prosesse</span></a>
+  <a href="rolle.html" class="top-btn tool-link" title="Rolle">👥 <span class="tool-label">Rolle</span></a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="label">Graad 5 Geskiedenis · Kwartaal 2</div>
+  <h1>Boere Flitskaarte 🌾</h1>
+</header>
+
+<!-- NAV -->
+<div id="nav-bar"></div>
+
+<!-- COLLECTIBLE COLLECTION -->
+<div id="animal-bar">
+  <span class="animal-label">Versameling:</span>
+  <div id="animal-slots"></div>
+</div>
+
+<!-- TIMER BAR -->
+<div id="timer-bar-container">
+  <div id="timer-bar-fill"></div>
+</div>
+
+<!-- MAIN -->
+<main>
+  <div id="section-title"></div>
+
+  <div id="filter-bar">
+    <button class="filter-btn" onclick="loadSection(currentSection)">🔁 Begin oor</button>
+    <button class="filter-btn" id="hard-filter-btn" onclick="toggleHardOnly()" disabled>
+      ❌ Net moeilikes <span class="hard-badge" id="hard-badge-count">0</span>
+    </button>
+  </div>
+
+  <div class="progress-bar-outer">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+  <div id="progress-text"></div>
+
+  <div id="card-area">
+    <div id="card-row">
+      <div class="card-wrap" onclick="flipCard()">
+        <div class="card-container" id="card-container">
+          <div class="card-face card-front">
+            <div id="q-text"></div>
+            <div class="tap-hint">Tik om te draai (Spasie)</div>
+          </div>
+          <div class="card-face card-back">
+            <div id="a-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="score-btns">
+      <button class="score-btn btn-know" id="btn-know" onclick="markCard('know')" disabled>
+        &#10004; Ken dit!
+        <span class="xp-preview" id="xp-preview-know">+10 XP</span>
+      </button>
+      <button class="score-btn btn-dunno" id="btn-dunno" onclick="markCard('dunno')" disabled>
+        &#10008; Leer nog
+        <span class="xp-preview">0 XP</span>
+      </button>
+    </div>
+
+    <div class="card-nav">
+      <button class="arrow-btn" id="btn-prev" onclick="prevCard()">&#9664;</button>
+      <span id="card-counter">1 / 5</span>
+      <button class="arrow-btn" id="btn-next" onclick="nextCard()">&#9654;</button>
+    </div>
+
+    <div class="stats-row">
+      <span class="stat-know">&#10004; Ken: <span id="know-count">0</span></span>
+      <span class="stat-dunno">&#10008; Leer: <span id="dunno-count">0</span></span>
+    </div>
+  </div>
+
+  <div id="summary"></div>
+</main>
+
+<!-- BADGE PANEL -->
+<div id="badge-panel">
+  <button class="badge-toggle" id="badge-toggle" onclick="toggleBadges()">🏅 Prestasies (0/12) ▼</button>
+  <div class="badge-grid" id="badge-grid"></div>
+</div>
+
+<!-- RESET -->
+<div class="reset-area">
+  <button class="reset-btn" onclick="resetProgress()">🗑 Vee Vordering Uit</button>
+</div>
+
+<div class="kb-hints">⌨ Sleutels: ← → Navigeer · Spasie Draai · 1 Ken dit · 2 Leer nog · T Tydhouer · H Moeilikes</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+// ===================== ALL FLASHCARD DATA =====================
+const sections = [
+  {
+    id: "sleutelwoorde",
+    nav: "Sleutelwoorde",
+    title: "Sleutelwoorde",
+    cards: [
+      { q: "Wat beteken 'nomadies'?", a: "Om van een plek na 'n ander te trek in plaas daarvan om die hele tyd op dieselfde plek te woon." },
+      { q: "Wat beteken 'sosiale hiërargie'?", a: "'n Rangorde van mense se belangrikheid of mag in die groep." },
+      { q: "Wat beteken 'lobola'?", a: "Die bruidsprys — die aantal beeste of geld wat die bruidegom aan sy bruid se gesin gee om die twee gesinne saam te bind." },
+      { q: "Wat beteken 'kapteinsgebied'?", a: "'n Gebied onder die gesag van 'n stamhoof, bestaande uit een of meer dorpies." },
+      { q: "Wat beteken 'veekraal'?", a: "'n Kamp met 'n heining van takke om beeste binne te hou." },
+      { q: "Wat beteken 'erts'?", a: "Rotse waarin yster en ander metale ontdek word." },
+      { q: "Wat beteken 'smeding'?", a: "Die proses om yster te verhit en in verskillende vorms te sny, hamer en slaan." },
+      { q: "Wat beteken 'saaiboerdery'?", a: "Die kweek van gewasse en plante vir kos." },
+    ]
+  },
+  {
+    id: "nomades-na-boere",
+    nav: "Nomades → Boere",
+    title: "Van Nomades na Boere",
+    cards: [
+      { q: "Wat was 'n nomadiese lewenswyse?", a: "Mense het gereeld van een plek na 'n ander getrek op soek na kos en water." },
+      { q: "Tot wanneer het die meeste mense 'n nomadiese lewenswyse gehad?", a: "Tot ongeveer 10 000 jaar gelede." },
+      { q: "Watter ontdekking het die nomadiese lewe verander?", a: "Mense het ontdek dat as hulle die saad van wilde plante in die grond sit, hulle nie nodig het om lang afstande af te lê op soek na kos nie." },
+      { q: "Wat het mense ook begin doen behalwe plante groei?", a: "Hulle het ook begin om diere mak te maak." },
+      { q: "Hoe het boerdery mense se lewens verander?", a: "<ul><li>Mense het op een plek begin bly</li><li>Hulle het hulself op die grond begin vestig</li><li>Die manier waarop hul samelewing georganiseer was, het verander</li></ul>" },
+      { q: "Wanneer het swart boere suidwaarts getrek?", a: "Ongeveer 2 000 jaar gelede het swart boere van die noordelike, sentrale en oostelike dele van Afrika suidwaarts getrek." },
+      { q: "Wat het die boere en die Khoi-Khoi in gemeen gehad?", a: "<ul><li>Hulle het hulself op die grond begin vestig</li><li>Hulle het vir vleis gejag</li><li>Hulle het vee aangehou</li></ul>" },
+      { q: "Hoe was die boere ANDERS as die Khoi-Khoi?", a: "Die boere het gewasse verbou en het geglo dat grond aan hulle behoort het." },
+    ]
+  },
+  {
+    id: "grond",
+    nav: "Grond",
+    title: "Gesindhede Teenoor Grond",
+    cards: [
+      { q: "Het die Khoisan geglo in grondeienaarskap?", a: "Nee, die Khoisan het geen konsep van grondeienaarskap gehad nie. Die grond het aan die gemeenskap behoort." },
+      { q: "Hoe het die boere oor grond gevoel?", a: "Omdat hulle lank op een stuk grond gebly het, het hulle begin dink dat die grond aan hulle behoort." },
+      { q: "Wie het besluit hoe die grond onderverdeel moes word?", a: "Die hoofman en sy raad het besluit hoe die grond onderverdeel moes word." },
+      { q: "Het almal ewe veel grond gekry?", a: "Nee, sommige manne het groter en beter stukke grond as ander gekry." },
+      { q: "Hoe het die Khoisan die grond behandel?", a: "Die Khoisan het by die grond aangepas en dit nie permanent verander nie." },
+      { q: "Wat het die boere met die grond gedoen?", a: "Boere het gesoek na areas waar vrugbare grond en goeie weiding was, en het die grond bewerk en permanent verander." },
+      { q: "Hoe het die boere se aktiwiteite die omgewing beïnvloed?", a: "Die boere se aktiwiteite en hul meer gevestigde lewenstyl het die omgewing verander." },
+    ]
+  },
+  {
+    id: "interaksie",
+    nav: "Interaksie",
+    title: "Interaksie met die Khoisan",
+    cards: [
+      { q: "Het die boere en Khoisan altyd geveg?", a: "Nee, geskiedkundiges stem nie altyd saam nie, maar die twee groepe het waarskynlik tye van konflik sowel as samewerking gehad." },
+      { q: "Waarvoor het die Khoisan en Boere soms gekompeteer?", a: "Hulle het vir grond en water gekompeteer." },
+      { q: "Wat het argeoloë gevind oor die twee groepe?", a: "Argeoloë het bewyse gevind dat die twee groepe die afgelope 2 000 jaar grotendeels vreedsaam saamgeleef het." },
+      { q: "Noem 3 bewyse dat die groepe vreedsaam saamgeleef het.", a: "<ol><li>Khoisan-kunswerke is gevind op die terreine van boeregemeenskappe</li><li>Die boere het die 'kliek'-klanke in die Khoisan-taal oorgeneem (jy kan dit vandag in isiXhosa en isiZulu hoor)</li><li>Khoisan-rotsskilderye wys die boere se beeste en skape, sowel as mense met skilde en spiese</li></ol>" },
+      { q: "Wat het die boere en Khoisan met mekaar geruil?", a: "Boere het hul ysterwerktuie, wapens en ornamente geruil vir die vleis en diervelle wat aan die Khoisan behoort het." },
+      { q: "Hoe het die boere die Khoisan in diens geneem?", a: "Boere het die Khoisan as jagters en veewagters in diens geneem." },
+      { q: "Watter vaardigheid het die San met die boere gedeel?", a: "Die San het hul vaardighede om reën te maak met die boere gedeel." },
+      { q: "Het die Khoisan en boere getrou?", a: "Ja, sommige Khoisan en boere het met mekaar getrou." },
+      { q: "Hoe het die Khoisan en boere mekaar vermaak?", a: "Die Khoisan en die boere het stories oor hul lewens vertel om mekaar te vermaak en dinge te deel waarop hulle trots was." },
+      { q: "Watter tegnologie het die boere bekendgestel?", a: "Die boere het landbou en metaalwerktegnologie bekendgestel." },
+    ]
+  },
+  {
+    id: "kapteinsgebiede",
+    nav: "Dorpies",
+    title: "Kapteinsgebiede en Dorpies",
+    cards: [
+      { q: "In watter gebiede het die boere gewoon?", a: "Die boere het in kapteinsgebiede gewoon." },
+      { q: "Waaruit het 'n kapteinsgebied bestaan?", a: "Kapteinsgebiede het uit een of meer dorpies onder die gesag van 'n stamhoof bestaan." },
+      { q: "Het kapteinsgebiede altyd dieselfde gebly?", a: "Nee, kapteinsgebiede het voortdurend verander. Mense kon selfs van een kapteinsgebied na 'n ander verskuif." },
+      { q: "Hoe het die boere se gemeenskappe verskil van die San en Khoi-Khoi?", a: "Die boere het in groter gemeenskappe as die San en die Khoi-Khoi gewoon." },
+      { q: "Waaruit het 'n tradisionele woonplek bestaan?", a: "Hutte met strooidakke en mure gepleister met modder of beesmis." },
+      { q: "Hoe is hutte in sommige groepe gerangskik?", a: "Sommige groepe het hul hutte om 'n sentrale veekraal gebou, met 'n hoë heining van doringtakke rondom." },
+      { q: "Wie het die grootste groep hutte in die dorpie gehad?", a: "Die hoofman." },
+      { q: "Waarop was die rangskikking van hutte gebaseer?", a: "Op 'n sosiale hiërargie — die rangorde van mense se belangrikheid of mag in die groep." },
+      { q: "Waarvan het mense hul hutte gemaak?", a: "Mense het hul hutte van die natuurlike materiale wat beskikbaar was gemaak en die wonings naby mekaar gebou." },
+    ]
+  },
+  {
+    id: "landbou",
+    nav: "Landbou",
+    title: "Landbou: Gesaaides en Vee",
+    cards: [
+      { q: "Wat was saaiboerdery?", a: "'n Nuwe lewenswyse in suidelike Afrika waar mense gewasse gekweek het." },
+      { q: "Het die boere nog gejag?", a: "Ja, die mans het steeds vir ekstra kos gejag." },
+      { q: "Watter groente het die boere gekweek?", a: "Koring en sorghum." },
+      { q: "Watter vrugte het die boere gekweek?", a: "Pampoen en waatlemoene." },
+      { q: "Wat het die boere met hul grane gedoen?", a: "<ul><li>Grane gestoor om dit in die winter te gebruik</li><li>Saad gebêre vir die volgende groeiseisoen</li></ul>" },
+      { q: "Noem 3 voordele van saai- en veeboerdery.", a: "<ol><li>Mense het maklik toegang tot 'n gesonde dieet van melk, vleis en groente gehad</li><li>Hulle het mis gehad om die landerye te bemes</li><li>Hulle kon oorskot kos stoor</li></ol>" },
+      { q: "Wat het argeoloë oor die berging van graan ontdek?", a: "Argeoloë het klipfondamente van graanskure ontdek. Hulle het ook putte gekry wat met mis uitgevoer is en waarin boere graan gestoor het, sowel as meulstene om manna en sorghum fyn te maal." },
+    ]
+  },
+  {
+    id: "hoofman",
+    nav: "Hoofman",
+    title: "Rol van die Hoofman",
+    cards: [
+      { q: "Het die Khoisan 'n amptelike leier gehad?", a: "Nee, die Khoisan het in klein groepies gelewe sonder 'n amptelike leier of hoofman. Die ouer lede van die groep het besluite geneem." },
+      { q: "Wie was die hoofman by die boere?", a: "Die rykste man — die een met die meeste beeste." },
+      { q: "Hoe het die hoofman besluite geneem?", a: "Hy het met die hulp van ander ryk mans besluite vir die groep geneem." },
+      { q: "Wat het die hoofman ook beheer?", a: "Die hoofman het ook die kos en die berging van saad beheer." },
+      { q: "Noem 5 dinge wat ALMAL van die hoofman verwag het.", a: "<ol><li>Sorg dat sy mense in tye van hongersnood kos het</li><li>Sorg vir vroue wie se mans dood is</li><li>Sorg vir die wat nie na hulself kon omsien nie</li><li>Beeste leen aan arm mans</li><li>Besoekers verwelkom</li></ol>" },
+      { q: "Watter rol het die beeskraal in sommige dorpies gespeel?", a: "In sommige dorpies was die beeskraal die plek waar die mans bymekaargekom en besluite geneem het." },
+    ]
+  },
+  {
+    id: "beeste",
+    nav: "Beeste",
+    title: "Rol van Beeste",
+    cards: [
+      { q: "Aan wie het beeste behoort?", a: "Beeste het nie aan die groep behoort nie — dit het aan individue behoort." },
+      { q: "Wie was toegelaat om beeste te besit?", a: "Slegs mans was toegelaat om beeste te besit." },
+      { q: "Wie was die rykste en magtigste mans?", a: "Die mans met die meeste beeste." },
+      { q: "Noem 6 redes waarom beeste belangrik was.", a: "<ol><li>Bron van vleis</li><li>Melk verskaf (belangriker as vleis — beeste is net vir spesiale geleenthede geslag)</li><li>Velle en horings verwerk vir klere, houers en skilde</li><li>Beesmis as brandstof gebruik</li><li>Beesmis gebruik om mure en vloere van hutte te pleister</li><li>Gebruik om lobola te betaal en as betaling uitgeruil</li></ol>" },
+      { q: "Wanneer is beeste as offers gebring?", a: "Wanneer offers vir die voorvaders gebring is." },
+    ]
+  },
+  {
+    id: "yster",
+    nav: "Yster & Koper",
+    title: "Werktuie en Wapens uit Yster en Koper",
+    cards: [
+      { q: "Noem die 2 periodes in die geskiedenis van vroeë mense.", a: "<ol><li>Die Steentydperk — mense het klip gebruik om werktuie te maak</li><li>Die Ystertydperk — mense het metale gebruik</li></ol>" },
+      { q: "Hoekom was metaal beter as klip?", a: "<ul><li>Metaal is harder en sterker as klip</li><li>Dit is ook makliker om spesifieke werktuie daarvan te maak</li></ul>" },
+      { q: "Wat het argeoloë in meeste dele van Afrika ontdek?", a: "<ul><li>Yster- en koperwerktuie</li><li>Wapens</li><li>Juweliersware</li><li>Ornamente</li></ul>" },
+      { q: "Wanneer het die boere ysterware in suidelike Afrika bekendgestel?", a: "Rondom 800 NHJ (na Christus)." },
+      { q: "Waar is ystererts ontdek?", a: "In rotse langs strome." },
+      { q: "Wie het die ystererts uit die rotse gegrawe?", a: "Vroue of kinders van die dorpie." },
+      { q: "Wat het die mans met die erts gedoen?", a: "Die mans het die yster gesmelt." },
+      { q: "Wat is smeding?", a: "Die proses waar die harde yster weer verhit word om dit sag te maak, en dan in die gewenste vorms gesny, gehamer en geslaan word om werktuie en wapens te maak." },
+      { q: "Watter werktuie en wapens het die mans gemaak?", a: "Die mans het werktuie soos skoffels en wapens soos spiese gemaak." },
+      { q: "Wat is 'n vuuroond?", a: "'n Vuuroond is soos 'n toegemaakte kaggel of vuurmaakplek." },
+    ]
+  },
+  {
+    id: "erdewerk",
+    nav: "Erdewerk",
+    title: "Erdewerk",
+    cards: [
+      { q: "Waarvoor het die boere gebakte kleipotte gebruik?", a: "<ul><li>Om in te kook</li><li>Kos te berg</li><li>Water aan te dra</li></ul>" },
+      { q: "Hoekom is erdewerkstyle vir argeoloë belangrik?", a: "Verskille in erdewerkstyle het argeoloë gehelp om tussen verskillende boeregroepe te onderskei en verbande tussen groepe te trek." },
+      { q: "Wie was verantwoordelik vir die maak van potte?", a: "Vroue was verantwoordelik vir die maak van potte." },
+      { q: "Waar het vroue die klei gekry?", a: "Hulle het die klei op die rivieroewers bymekaargemaak." },
+      { q: "Hoe is die potte versier?", a: "Terwyl die pot nog nat was, het hulle dit versier met patrone wat hulle met skerp stokke en ander voorwerpe in die klei geteken het." },
+      { q: "Hoe is die potte gebak?", a: "Die kleipot is in 'n oop vuur of 'n vlak holte gebak." },
+      { q: "Wat het gebeur wanneer die pot gebak is?", a: "Wanneer die pot gebak is, het die klei hard geword." },
+    ]
+  },
+  {
+    id: "kultuur",
+    nav: "Kultuur",
+    title: "Kultuur en Samewerking",
+    cards: [
+      { q: "Hoe was die lewe in klein dorpies?", a: "Die lewe was gemeenskaplik — mense het saamgewerk om vir die hele gemeenskap te sorg." },
+      { q: "Wanneer het kinders ekonomies aktief geraak?", a: "Kinders was van 'n vroeë ouderdom ekonomies aktief en het tot die welsyn van die gemeenskap bygedra." },
+      { q: "Wanneer het kinders volwasse verantwoordelikhede begin aanneem?", a: "Wanneer hulle in hul tienerjare was." },
+      { q: "Hoe het die boere met hul diere saamgewerk?", a: "Hulle het saamgewerk om die diere op te pas en water te gee." },
+      { q: "Hoe het die boere mekaar met die landerye gehelp?", a: "Die boere het mekaar gehelp wanneer sekere werk in die landerye gedoen moes word, soos grond skoonmaak, onkruid uithaal, ploeg- en oeswerk." },
+      { q: "Hoe het mans saamgewerk om kos te kry?", a: "Die mans het saam gejag." },
+      { q: "Hoe het die gemeenskap nuwe aankomelinge gehelp?", a: "Mense het nuwe aankomelinge in die dorpie gehelp. Hulle het byvoorbeeld kalwers vir 'n paar jaar aan hulle uitgeleen." },
+      { q: "Watter ander take het die gemeenskap saam gedoen?", a: "Hulle het saamgewerk om gemeenskaplike heinings op te sit en om die groep te beskerm." },
+      { q: "Wat was die rolle van mans en vroue in die landerye?", a: "<ul><li>Die vroue het ysterwerktuie gebruik om die lande te skoffel en onkruid uit te trek.</li><li>Die mans het mure en skuilings gebou en die grond skoongemaak.</li></ul>" },
+    ]
+  },
+];
+
+// ===================== COLLECTIBLE MAP (farming/agriculture themed) =====================
+const animalMap = {
+  "sleutelwoorde": { emoji: "🌾", name: "Koring" },
+  "nomades-na-boere": { emoji: "🏡", name: "Hut" },
+  "grond": { emoji: "🌍", name: "Grond" },
+  "interaksie": { emoji: "🤝", name: "Samewerking" },
+  "kapteinsgebiede": { emoji: "🏘️", name: "Dorpie" },
+  "landbou": { emoji: "🌽", name: "Mielie" },
+  "hoofman": { emoji: "👑", name: "Kroon" },
+  "beeste": { emoji: "🐄", name: "Bees" },
+  "yster": { emoji: "⚒️", name: "Hamer" },
+  "erdewerk": { emoji: "🏺", name: "Kleipot" },
+  "kultuur": { emoji: "🫂", name: "Gemeenskap" },
+};
+
+// ===================== LEVELS =====================
+const levels = [
+  { name: "Leerling", emoji: "📜", xp: 0 },
+  { name: "Navorser", emoji: "🔍", xp: 250 },
+  { name: "Historikus", emoji: "📚", xp: 700 },
+  { name: "Professor", emoji: "🎓", xp: 1400 },
+  { name: "Meester", emoji: "👑", xp: 2200 },
+];
+
+// ===================== ACHIEVEMENTS =====================
+const achievementDefs = [
+  { id: "eerste_afdeling", emoji: "🏅", name: "Eerste Oes", desc: "Voltooi 1 afdeling met 80%+" },
+  { id: "op_dreef", emoji: "🔥", name: "Op Dreef", desc: "10-streak" },
+  { id: "onstuitbaar", emoji: "💥", name: "Onstuitbaar", desc: "20-streak" },
+  { id: "blitsvinnig", emoji: "⚡", name: "Blitsvinnig", desc: "10 kaarte binne 5 sekondes elk" },
+  { id: "halfpad", emoji: "🚩", name: "Halfpad", desc: "Voltooi 6 afdelings met 80%+" },
+  { id: "perfekte_telling", emoji: "🌟", name: "Perfekte Telling", desc: "Voltooi enige afdeling met 100%" },
+  { id: "perfekte_vyf", emoji: "⭐", name: "Perfekte Vyf", desc: "Voltooi 5 afdelings met 100%" },
+  { id: "nul_moeilikes", emoji: "🧠", name: "Nul Moeilikes", desc: "Geen moeilike kaarte oor" },
+  { id: "versamelaar", emoji: "🏺", name: "Artefak Versamelaar", desc: "Versamel 8 artefakte" },
+  { id: "meester", emoji: "🏛️", name: "Museum Meester", desc: "Versamel al 11 artefakte" },
+  { id: "studie_held", emoji: "📚", name: "Studie Held", desc: "Verdien 1500 totale XP" },
+  { id: "meester_ontdekker", emoji: "👑", name: "Meester Historikus", desc: "Voltooi ALLE 11 afdelings met 80%+" },
+];
+
+// ===================== APP STATE =====================
+let currentSection = 0;
+let currentCard = 0;
+let deck = [];
+let scores = {};
+let knowCount = 0;
+let dunnoCount = 0;
+let totalXP = 0;
+let currentLevel = 0;
+let streak = 0;
+let bestStreak = 0;
+let achievements = {};
+let discoveredAnimals = {};
+let bestScores = {};
+let hardCards = {};
+let masterHardCards = {};
+let hardOnlyMode = false;
+let masterTestMode = false;
+let fastAnswerCount = 0;
+let cardFlipTime = 0;
+let timerEnabled = false;
+let timerInterval = null;
+let timerRemaining = 30;
+let soundEnabled = true;
+let audioCtx = null;
+
+const LS_PREFIX = "geskiedenis-kw2-";
+
+// ===================== LOCALSTORAGE =====================
+function saveProgress() {
+  const data = {
+    totalXP, currentLevel, achievements, discoveredAnimals, bestScores, bestStreak, hardCards
+  };
+  try {
+    localStorage.setItem(LS_PREFIX + "progress", JSON.stringify(data));
+  } catch(e) {}
+}
+
+function saveMasterHard() {
+  try {
+    localStorage.setItem(LS_PREFIX + "master_hard", JSON.stringify(masterHardCards));
+  } catch(e) {}
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(LS_PREFIX + "progress");
+    if (raw) {
+      const data = JSON.parse(raw);
+      totalXP = data.totalXP || 0;
+      currentLevel = data.currentLevel || 0;
+      achievements = data.achievements || {};
+      discoveredAnimals = data.discoveredAnimals || {};
+      bestScores = data.bestScores || {};
+      bestStreak = data.bestStreak || 0;
+      hardCards = data.hardCards || {};
+    }
+  } catch(e) {}
+  try {
+    const raw2 = localStorage.getItem(LS_PREFIX + "master_hard");
+    if (raw2) masterHardCards = JSON.parse(raw2);
+  } catch(e) {}
+}
+
+function resetProgress() {
+  if (confirm("Is jy seker jy wil al jou vordering uitvee? Dit sluit XP, vlakke, prestasies en artefakteversameling in.")) {
+    localStorage.removeItem(LS_PREFIX + "progress");
+    totalXP = 0; currentLevel = 0; streak = 0; bestStreak = 0;
+    achievements = {}; discoveredAnimals = {}; bestScores = {};
+    hardCards = {}; scores = {};
+    hardOnlyMode = false; fastAnswerCount = 0; cardFlipTime = 0;
+    updateTopBar(); renderAnimalBar(); renderBadges(); buildNav(); loadSection(0);
+  }
+}
+
+// ===================== ADMIN RESET =====================
+let adminPressTimer = null;
+function initAdminReset() {
+  const header = document.querySelector("header");
+  const startPress = (e) => {
+    adminPressTimer = setTimeout(() => {
+      adminPressTimer = null;
+      const answer = prompt("🔒 Admin: Tik RESET om ALLES uit te vee\n(insluitend Toets Net Moeilikes)");
+      if (answer && answer.trim().toUpperCase() === "RESET") {
+        localStorage.removeItem(LS_PREFIX + "progress");
+        localStorage.removeItem(LS_PREFIX + "master_hard");
+        totalXP = 0; currentLevel = 0; streak = 0; bestStreak = 0;
+        achievements = {}; discoveredAnimals = {}; bestScores = {};
+        hardCards = {}; masterHardCards = {}; scores = {};
+        hardOnlyMode = false; masterTestMode = false;
+        fastAnswerCount = 0; cardFlipTime = 0;
+        document.getElementById("master-test-btn").classList.remove("active");
+        document.getElementById("filter-bar").style.display = "";
+        updateTopBar(); updateMasterCount();
+        renderAnimalBar(); renderBadges(); buildNav();
+        loadSection(0);
+        showToast("🗑️", "Admin Reset", "Alle data is uitgevee.");
+      }
+    }, 3000);
+  };
+  const cancelPress = () => {
+    if (adminPressTimer) { clearTimeout(adminPressTimer); adminPressTimer = null; }
+  };
+  header.addEventListener("mousedown", startPress);
+  header.addEventListener("mouseup", cancelPress);
+  header.addEventListener("mouseleave", cancelPress);
+  header.addEventListener("touchstart", startPress, { passive: true });
+  header.addEventListener("touchend", cancelPress);
+  header.addEventListener("touchcancel", cancelPress);
+}
+
+// ===================== SOUND =====================
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function playTone(freq, duration, type, volume) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.value = freq;
+    gain.gain.value = volume || 0.15;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.stop(ctx.currentTime + duration);
+  } catch(e) {}
+}
+function soundCorrect() { playTone(523, 0.15, "sine", 0.12); setTimeout(() => playTone(659, 0.2, "sine", 0.12), 100); }
+function soundWrong() { playTone(200, 0.3, "sawtooth", 0.08); }
+function soundLevelUp() { playTone(523, 0.15, "sine", 0.12); setTimeout(() => playTone(659, 0.15, "sine", 0.12), 120); setTimeout(() => playTone(784, 0.15, "sine", 0.12), 240); setTimeout(() => playTone(1047, 0.3, "sine", 0.15), 360); }
+function soundAchievement() { playTone(880, 0.1, "sine", 0.1); setTimeout(() => playTone(1100, 0.1, "sine", 0.1), 80); setTimeout(() => playTone(1320, 0.2, "sine", 0.12), 160); }
+function soundStreak() { playTone(440, 0.08, "square", 0.08); setTimeout(() => playTone(550, 0.08, "square", 0.08), 60); setTimeout(() => playTone(660, 0.08, "square", 0.08), 120); setTimeout(() => playTone(880, 0.15, "square", 0.1), 180); }
+function toggleSound() { soundEnabled = !soundEnabled; document.getElementById("sound-btn").textContent = soundEnabled ? "🔊" : "🔇"; }
+
+// ===================== CONFETTI =====================
+let confettiParticles = [];
+let confettiAnimId = null;
+function launchConfetti(duration) {
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  confettiParticles = [];
+  const colors = ["#c8860a", "#e8b040", "#8a6a2a", "#d8a830", "#f0d060", "#e05050", "#3090d0"];
+  for (let i = 0; i < 120; i++) {
+    confettiParticles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 3, color: colors[Math.floor(Math.random() * colors.length)], vx: (Math.random() - 0.5) * 4, vy: Math.random() * 3 + 2, rot: Math.random() * 360, rotSpeed: (Math.random() - 0.5) * 10, life: 1 });
+  }
+  const startTime = Date.now();
+  const dur = duration || 2500;
+  function animate() {
+    const elapsed = Date.now() - startTime;
+    if (elapsed > dur && confettiParticles.every(p => p.y > canvas.height)) { ctx.clearRect(0, 0, canvas.width, canvas.height); confettiAnimId = null; return; }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiParticles.forEach(p => { if (elapsed > dur) p.life -= 0.02; p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.rot += p.rotSpeed; if (p.life <= 0) return; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); });
+    confettiAnimId = requestAnimationFrame(animate);
+  }
+  if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+  animate();
+}
+
+// ===================== TOAST =====================
+function showToast(emoji, title, desc) {
+  const container = document.getElementById("toast-container");
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = '<div class="toast-title">' + emoji + ' ' + title + '</div><div class="toast-desc">' + desc + '</div>';
+  container.appendChild(toast);
+  setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3000);
+}
+
+// ===================== XP FLOAT =====================
+function showXPFloat(amount, x, y) {
+  const el = document.createElement("div");
+  el.className = "xp-float";
+  el.textContent = "+" + amount + " XP";
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1200);
+}
+
+// ===================== LEVEL UP =====================
+function showLevelUp(level) {
+  const overlay = document.createElement("div");
+  overlay.className = "level-up-overlay";
+  overlay.innerHTML = '<div class="level-up-box"><h2>Vlak Op!</h2><div class="level-up-emoji">' + level.emoji + '</div><div class="level-up-name">' + level.name + '</div></div>';
+  overlay.onclick = () => overlay.remove();
+  document.body.appendChild(overlay);
+  soundLevelUp();
+  launchConfetti(3000);
+  setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 3500);
+}
+
+// ===================== XP SYSTEM =====================
+function getLevel(xp) { let lvl = 0; for (let i = levels.length - 1; i >= 0; i--) { if (xp >= levels[i].xp) { lvl = i; break; } } return lvl; }
+function getStreakMultiplier() { if (streak >= 20) return 4; if (streak >= 10) return 3; if (streak >= 5) return 2; return 1; }
+function calcXPForCorrect() { let base = 10; let mult = getStreakMultiplier(); let speedBonus = 0; const timeSinceFlip = (Date.now() - cardFlipTime) / 1000; if (cardFlipTime > 0 && timeSinceFlip <= 10) speedBonus = 5; return (base * mult) + speedBonus; }
+function addXP(amount, evt) {
+  const oldLevel = getLevel(totalXP);
+  totalXP += amount;
+  const newLevel = getLevel(totalXP);
+  currentLevel = newLevel;
+  let x = window.innerWidth / 2 - 30;
+  let y = window.innerHeight / 2;
+  if (evt) { const rect = evt.target.getBoundingClientRect(); x = rect.left + rect.width / 2; y = rect.top; }
+  showXPFloat(amount, x, y);
+  if (newLevel > oldLevel) showLevelUp(levels[newLevel]);
+  if (totalXP >= 1500) grantAchievement("studie_held");
+  updateTopBar();
+  saveProgress();
+}
+
+// ===================== ACHIEVEMENTS =====================
+function grantAchievement(id) {
+  if (achievements[id]) return;
+  achievements[id] = true;
+  const def = achievementDefs.find(a => a.id === id);
+  if (def) { showToast(def.emoji, def.name, def.desc); soundAchievement(); }
+  renderBadges();
+  saveProgress();
+}
+function renderBadges() {
+  const grid = document.getElementById("badge-grid");
+  const earned = Object.keys(achievements).length;
+  document.getElementById("badge-toggle").textContent = "🏅 Prestasies (" + earned + "/" + achievementDefs.length + ") ▼";
+  grid.innerHTML = "";
+  achievementDefs.forEach(a => {
+    const div = document.createElement("div");
+    div.className = "badge-item " + (achievements[a.id] ? "earned" : "locked");
+    div.innerHTML = '<span class="badge-emoji">' + a.emoji + '</span><div class="badge-name">' + a.name + '</div><div style="font-size:0.6rem;color:#8a7a5a">' + a.desc + '</div>';
+    grid.appendChild(div);
+  });
+}
+function toggleBadges() { document.getElementById("badge-grid").classList.toggle("open"); }
+
+// ===================== COLLECTIBLES =====================
+function renderAnimalBar() {
+  const container = document.getElementById("animal-slots");
+  container.innerHTML = "";
+  sections.forEach(s => {
+    const info = animalMap[s.id];
+    if (!info) return;
+    const slot = document.createElement("div");
+    slot.className = "animal-slot " + (discoveredAnimals[s.id] ? "discovered" : "locked");
+    const emojiSpan = document.createElement("span");
+    emojiSpan.className = "animal-emoji";
+    emojiSpan.textContent = info.emoji;
+    slot.appendChild(emojiSpan);
+    slot.title = info.name + (discoveredAnimals[s.id] ? " (Ontdek!)" : " (Gesluit)");
+    container.appendChild(slot);
+  });
+}
+function discoverAnimal(sectionId) {
+  if (discoveredAnimals[sectionId]) return;
+  discoveredAnimals[sectionId] = true;
+  const info = animalMap[sectionId];
+  if (info) showToast(info.emoji, info.name + " ontdek!", "Jy het hierdie artefak by jou versameling gevoeg!");
+  renderAnimalBar();
+  saveProgress();
+  const allDiscovered = sections.every(s => discoveredAnimals[s.id]);
+  if (allDiscovered) grantAchievement("meester");
+}
+
+// ===================== TIMER =====================
+function toggleTimer() {
+  timerEnabled = !timerEnabled;
+  const btn = document.getElementById("timer-btn");
+  btn.textContent = timerEnabled ? "⏱ Aan" : "⏱ Af";
+  btn.classList.toggle("active", timerEnabled);
+  document.getElementById("timer-bar-container").style.display = timerEnabled ? "block" : "none";
+  if (timerEnabled) startTimer(); else stopTimer();
+}
+function startTimer() { stopTimer(); if (!timerEnabled) return; timerRemaining = 30; updateTimerBar(); timerInterval = setInterval(() => { timerRemaining -= 0.1; if (timerRemaining <= 0) { timerRemaining = 0; stopTimer(); markCard("dunno"); } updateTimerBar(); }, 100); }
+function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+function updateTimerBar() { const fill = document.getElementById("timer-bar-fill"); const pct = (timerRemaining / 30) * 100; fill.style.width = pct + "%"; if (pct > 50) fill.style.background = "#c8860a"; else if (pct > 25) fill.style.background = "#d0a030"; else fill.style.background = "#d05030"; }
+
+// ===================== TOP BAR =====================
+function updateTopBar() {
+  const lvl = levels[currentLevel] || levels[0];
+  const nextLvl = levels[currentLevel + 1];
+  document.getElementById("level-badge").textContent = lvl.emoji + " " + lvl.name;
+  const xpInLevel = totalXP - lvl.xp;
+  const xpNeeded = nextLvl ? (nextLvl.xp - lvl.xp) : 1;
+  const pct = nextLvl ? Math.min(100, Math.round((xpInLevel / xpNeeded) * 100)) : 100;
+  document.getElementById("xp-bar").style.width = pct + "%";
+  document.getElementById("xp-label").textContent = totalXP + " XP" + (nextLvl ? (" / " + nextLvl.xp + " XP") : " (MAKS)");
+  document.getElementById("xp-bar-text").textContent = totalXP + " XP";
+  const streakBadge = document.getElementById("streak-badge");
+  streakBadge.textContent = "🔥 " + streak;
+  if (streak >= 10) streakBadge.style.background = "rgba(255,50,0,0.4)";
+  else if (streak >= 5) streakBadge.style.background = "rgba(255,100,0,0.35)";
+  else if (streak >= 3) streakBadge.style.background = "rgba(200,100,0,0.3)";
+  else streakBadge.style.background = "rgba(200,80,0,0.2)";
+  const previewEl = document.getElementById("xp-preview-know");
+  if (previewEl) { const xpAmount = calcXPForCorrect(); const mult = getStreakMultiplier(); let txt = "+" + xpAmount + " XP"; if (mult > 1) txt += " (" + mult + "x)"; previewEl.textContent = txt; }
+}
+
+// ===================== NAV =====================
+function buildNav() {
+  const bar = document.getElementById("nav-bar");
+  bar.innerHTML = "";
+  sections.forEach((s, i) => {
+    const btn = document.createElement("button");
+    btn.className = "nav-btn" + (i === currentSection ? " active" : "");
+    if (bestScores[s.id] && bestScores[s.id] >= 80) btn.className += " completed";
+    const hardCount = getHardCardsForSection(i).length;
+    btn.innerHTML = s.nav + (hardCount > 0 ? ' <span class="hard-count">' + hardCount + '</span>' : '');
+    btn.onclick = () => loadSection(i);
+    btn.id = "nav-" + i;
+    bar.appendChild(btn);
+  });
+}
+
+// ===================== LOAD SECTION =====================
+function loadSection(idx) {
+  currentSection = idx; currentCard = 0; knowCount = 0; dunnoCount = 0;
+  hardOnlyMode = false; masterTestMode = false;
+  document.getElementById("master-test-btn").classList.remove("active");
+  document.getElementById("filter-bar").style.display = "";
+  const s = sections[idx];
+  s.cards.forEach((_, ci) => { delete scores[s.id + "_" + ci]; });
+  deck = s.cards.map((c, i) => ({ ...c, origIdx: i }));
+  document.querySelectorAll(".nav-btn").forEach((b, i) => { b.classList.toggle("active", i === idx); });
+  document.getElementById("section-title").textContent = s.title;
+  document.getElementById("summary").style.display = "none";
+  document.getElementById("card-area").style.display = "flex";
+  fastAnswerCount = 0; cardFlipTime = 0;
+  updateCard(); updateStats(); updateTopBar(); updateFilterButton();
+  if (timerEnabled) startTimer();
+}
+
+// ===================== UPDATE CARD =====================
+function updateCard() {
+  if (deck.length === 0) { showSummary(); return; }
+  if (currentCard >= deck.length) currentCard = deck.length - 1;
+  if (currentCard < 0) currentCard = 0;
+  const c = deck[currentCard];
+  document.getElementById("q-text").innerHTML = c.q;
+  document.getElementById("a-text").innerHTML = c.a;
+  document.getElementById("card-container").classList.remove("flipped");
+  cardFlipTime = 0;
+  document.getElementById("btn-know").disabled = true;
+  document.getElementById("btn-dunno").disabled = true;
+  document.getElementById("card-counter").textContent = (currentCard + 1) + " / " + deck.length;
+  document.getElementById("btn-prev").disabled = currentCard === 0;
+  document.getElementById("btn-next").disabled = currentCard >= deck.length - 1;
+  const total = masterTestMode ? deck.length : sections[currentSection].cards.length;
+  const answered = knowCount + dunnoCount;
+  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+  if (masterTestMode && c.sectionTitle) {
+    document.getElementById("progress-text").textContent = "Kaart " + (currentCard + 1) + " van " + deck.length + "  ·  " + pct + "% voltooi  ·  📌 " + c.sectionTitle;
+  } else {
+    document.getElementById("progress-text").textContent = "Kaart " + (currentCard + 1) + " van " + deck.length + "  ·  " + pct + "% voltooi";
+  }
+  document.getElementById("progress-fill").style.width = pct + "%";
+  if (timerEnabled) startTimer();
+}
+
+// ===================== FLIP =====================
+function flipCard() {
+  const container = document.getElementById("card-container");
+  container.classList.toggle("flipped");
+  const isFlipped = container.classList.contains("flipped");
+  if (isFlipped && cardFlipTime === 0) cardFlipTime = Date.now();
+  document.getElementById("btn-know").disabled = !isFlipped;
+  document.getElementById("btn-dunno").disabled = !isFlipped;
+}
+
+// ===================== NAVIGATION =====================
+function nextCard() { if (currentCard < deck.length - 1) { currentCard++; updateCard(); } else { showSummary(); } }
+function prevCard() { if (currentCard > 0) { currentCard--; updateCard(); } }
+
+// ===================== MARK CARD =====================
+function markCard(type, evt) {
+  const c = deck[currentCard];
+  const key = (c.sectionId || sections[currentSection].id) + "_" + c.origIdx;
+  const prev = scores[key];
+  if (prev === "know") knowCount--;
+  if (prev === "dunno") dunnoCount--;
+  scores[key] = type;
+  if (type === "know") {
+    knowCount++;
+    if (hardCards[key]) delete hardCards[key];
+    if (masterTestMode && masterHardCards[key]) { delete masterHardCards[key]; saveMasterHard(); updateMasterCount(); }
+    streak++;
+    if (streak > bestStreak) bestStreak = streak;
+    const timeSinceFlip = cardFlipTime > 0 ? (Date.now() - cardFlipTime) / 1000 : 999;
+    if (timeSinceFlip <= 5) { fastAnswerCount++; if (fastAnswerCount >= 10) grantAchievement("blitsvinnig"); }
+    const xpGain = calcXPForCorrect();
+    addXP(xpGain, evt || window.event);
+    soundCorrect();
+    if (streak >= 10) grantAchievement("op_dreef");
+    if (streak >= 20) { grantAchievement("onstuitbaar"); launchConfetti(2000); }
+    if (streak === 5 || streak === 10 || streak === 15 || streak === 20 || streak === 30) { soundStreak(); showToast("🔥", streak + "-streak!", "Vermenigvuldiger: " + getStreakMultiplier() + "x"); }
+  } else {
+    dunnoCount++; streak = 0; fastAnswerCount = 0; soundWrong();
+    hardCards[key] = true; saveProgress();
+    masterHardCards[key] = true; saveMasterHard(); updateMasterCount();
+  }
+  updateStats(); updateTopBar();
+  if (!masterTestMode) { updateFilterButton(); buildNav(); }
+  stopTimer();
+  if (currentCard < deck.length - 1) { currentCard++; updateCard(); } else { showSummary(); }
+}
+
+// ===================== STATS =====================
+function updateStats() {
+  document.getElementById("know-count").textContent = knowCount;
+  document.getElementById("dunno-count").textContent = dunnoCount;
+}
+
+// ===================== SUMMARY =====================
+function showSummary() {
+  stopTimer();
+  document.getElementById("card-area").style.display = "none";
+  const sumEl = document.getElementById("summary");
+  sumEl.style.display = "block";
+  if (masterTestMode) {
+    const total = knowCount + dunnoCount;
+    const remaining = Object.keys(masterHardCards).length;
+    const pct = total > 0 ? Math.round((knowCount / total) * 100) : 0;
+    let emoji = remaining === 0 ? "🌟" : pct >= 80 ? "🏆" : pct >= 60 ? "👍" : "💪";
+    if (remaining === 0) launchConfetti(4000);
+    sumEl.innerHTML = '<div class="summary-card"><h2>' + emoji + ' Toets Klaar!</h2><div class="summary-big">' + pct + '%</div><div class="summary-detail">' + knowCount + ' korrek van ' + (knowCount + dunnoCount) + ' kaarte</div>' + (remaining > 0 ? '<div class="summary-detail" style="color:#d05030;font-weight:700">📖 ' + remaining + ' moeilike kaart' + (remaining > 1 ? 'e' : '') + ' bly nog oor</div>' : '<div class="summary-detail" style="color:#c8860a;font-weight:700">✨ Alle moeilike kaarte bemeester!</div>') + '<div class="summary-btns">' + (remaining > 0 ? '<button class="summary-btn btn-hard-only" onclick="loadMasterTest()">&#x1F4D6; Herdoen moeilikes (' + remaining + ')</button>' : '') + '<button class="summary-btn btn-retry" onclick="exitMasterTest()">&#x2190; Terug na afdelings</button></div></div>';
+    masterTestMode = false;
+    document.getElementById("master-test-btn").classList.remove("active");
+    document.getElementById("filter-bar").style.display = "";
+    updateMasterCount(); saveProgress();
+    return;
+  }
+  const total = sections[currentSection].cards.length;
+  const pct = total > 0 ? Math.round((knowCount / total) * 100) : 0;
+  const sectionId = sections[currentSection].id;
+  if (!bestScores[sectionId] || pct > bestScores[sectionId]) bestScores[sectionId] = pct;
+  let animalHTML = "";
+  if (pct >= 70) {
+    discoverAnimal(sectionId);
+    const info = animalMap[sectionId];
+    if (info) animalHTML = '<div class="summary-animal">' + info.emoji + '</div><div class="summary-detail" style="color:#8a6a2a;font-weight:700">' + info.name + ' ontdek!</div>';
+  }
+  const sections80 = sections.filter(s => bestScores[s.id] && bestScores[s.id] >= 80).length;
+  const sections100 = sections.filter(s => bestScores[s.id] && bestScores[s.id] >= 100).length;
+  const animalsFound = Object.keys(discoveredAnimals).length;
+  if (sections80 >= 1) grantAchievement("eerste_afdeling");
+  if (sections80 >= 6) grantAchievement("halfpad");
+  if (sections80 >= 11) { grantAchievement("meester_ontdekker"); launchConfetti(4000); }
+  if (pct === 100) { grantAchievement("perfekte_telling"); launchConfetti(3000); }
+  if (sections100 >= 5) grantAchievement("perfekte_vyf");
+  if (animalsFound >= 8) grantAchievement("versamelaar");
+  const totalHardCards = Object.keys(hardCards).length;
+  if (totalHardCards === 0 && sections80 >= 1) grantAchievement("nul_moeilikes");
+  buildNav();
+  let emoji = pct === 100 ? "🌟" : pct >= 80 ? "🏆" : pct >= 60 ? "👍" : "💪";
+  const hardList = getHardCardsForSection(currentSection);
+  sumEl.innerHTML = '<div class="summary-card"><h2>' + emoji + ' Afdeling Klaar!</h2><div class="summary-big">' + pct + '%</div><div class="summary-detail">' + knowCount + ' korrek van ' + total + ' kaarte</div><div class="summary-detail">Beste telling: ' + (bestScores[sectionId] || pct) + '%</div><div class="summary-detail" style="color:#8a6a2a;font-weight:700">📊 Afdelings voltooi: ' + sections80 + ' / 11</div>' + (hardList.length > 0 ? '<div class="summary-detail" style="color:#d05030;font-weight:700">📖 ' + hardList.length + ' moeilike kaart' + (hardList.length > 1 ? 'e' : '') + ' om te hersien</div>' : '<div class="summary-detail" style="color:#c8860a;font-weight:700">✨ Geen moeilike kaarte oor nie!</div>') + animalHTML + '<div class="summary-btns"><button class="summary-btn btn-retry" onclick="loadSection(' + currentSection + ')">&#x1F501; Herdoen</button>' + (hardList.length > 0 ? '<button class="summary-btn btn-hard-only" onclick="loadHardOnly()">&#x1F4D6; Net moeilikes (' + hardList.length + ')</button>' : '') + '</div></div>';
+  saveProgress(); updateFilterButton(); updateMasterCount();
+}
+
+// ===================== HARD ONLY =====================
+function getHardCardsForSection(sectionIdx) {
+  const s = sections[sectionIdx];
+  const hard = [];
+  s.cards.forEach((c, i) => { const key = s.id + "_" + i; if (hardCards[key]) hard.push({ ...c, origIdx: i }); });
+  return hard;
+}
+function toggleHardOnly() {
+  if (hardOnlyMode) { loadSection(currentSection); return; }
+  const hard = getHardCardsForSection(currentSection);
+  if (hard.length === 0) return;
+  hardOnlyMode = true; currentCard = 0; knowCount = 0; dunnoCount = 0; deck = hard;
+  const s = sections[currentSection];
+  hard.forEach(c => { delete scores[s.id + "_" + c.origIdx]; });
+  document.getElementById("summary").style.display = "none";
+  document.getElementById("card-area").style.display = "flex";
+  document.getElementById("section-title").textContent = s.title + " (Net moeilikes)";
+  updateCard(); updateStats(); updateFilterButton();
+  if (timerEnabled) startTimer();
+}
+function loadHardOnly() { toggleHardOnly(); }
+function updateFilterButton() {
+  const hard = getHardCardsForSection(currentSection);
+  const btn = document.getElementById("hard-filter-btn");
+  const badge = document.getElementById("hard-badge-count");
+  badge.textContent = hard.length;
+  btn.disabled = hard.length === 0;
+  btn.classList.toggle("active-filter", hardOnlyMode);
+}
+
+// ===================== MASTER TEST =====================
+function getMasterHardDeck() {
+  const masterDeck = [];
+  sections.forEach((s, si) => { s.cards.forEach((c, ci) => { const key = s.id + "_" + ci; if (masterHardCards[key]) masterDeck.push({ q: c.q, a: c.a, origIdx: ci, sectionIdx: si, sectionId: s.id, sectionTitle: s.nav, masterKey: key }); }); });
+  return masterDeck;
+}
+function loadMasterTest() {
+  const masterDeck = getMasterHardDeck();
+  if (masterDeck.length === 0) { showToast("✨", "Geen moeilikes!", "Daar is geen moeilike kaarte om te hersien nie."); return; }
+  masterTestMode = true; hardOnlyMode = false; currentCard = 0; knowCount = 0; dunnoCount = 0; scores = {}; deck = masterDeck;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("section-title").innerHTML = "📝 Toets Net Moeilikes <span style='font-size:0.7em;font-weight:600;color:#e05050'>(" + masterDeck.length + " kaarte uit alle afdelings)</span>";
+  document.getElementById("summary").style.display = "none";
+  document.getElementById("card-area").style.display = "flex";
+  document.getElementById("filter-bar").style.display = "none";
+  document.getElementById("master-test-btn").classList.add("active");
+  updateCard(); updateStats();
+  if (timerEnabled) startTimer();
+}
+function exitMasterTest() { masterTestMode = false; document.getElementById("master-test-btn").classList.remove("active"); document.getElementById("filter-bar").style.display = ""; loadSection(0); }
+function updateMasterCount() { document.getElementById("master-count").textContent = Object.keys(masterHardCards).length; }
+
+// ===================== KEYBOARD =====================
+function handleKey(e) {
+  const tag = e.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  switch (e.key) {
+    case "ArrowLeft": e.preventDefault(); prevCard(); break;
+    case "ArrowRight": e.preventDefault(); nextCard(); break;
+    case " ": e.preventDefault(); flipCard(); break;
+    case "1": if (!document.getElementById("btn-know").disabled) markCard("know"); break;
+    case "2": if (!document.getElementById("btn-dunno").disabled) markCard("dunno"); break;
+    case "t": case "T": toggleTimer(); break;
+    case "h": case "H": toggleHardOnly(); break;
+  }
+}
+
+// ===================== STICKY NAV =====================
+function updateStickyNav() {
+  const topBar = document.getElementById("top-bar");
+  const navBar = document.getElementById("nav-bar");
+  if (topBar && navBar) navBar.style.top = topBar.offsetHeight + "px";
+}
+
+// ===================== INIT =====================
+function init() {
+  loadProgress();
+  currentLevel = getLevel(totalXP);
+  buildNav(); renderAnimalBar(); renderBadges();
+  updateTopBar(); updateMasterCount(); loadSection(0);
+  document.addEventListener("keydown", handleKey);
+  initAdminReset();
+  updateStickyNav();
+  window.addEventListener("resize", () => { updateStickyNav(); const canvas = document.getElementById("confetti-canvas"); canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khoisan vs Boere — Vergelyking</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5efe6;
+    font-family: 'Nunito', sans-serif;
+    color: #3a2a1a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* TOP NAV BAR */
+  .top-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0.8rem;
+    background: #4a2a0a;
+    flex-wrap: wrap;
+  }
+  .top-nav a {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #faf0e0;
+    text-decoration: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .top-nav a:hover {
+    background: rgba(255,255,255,0.15);
+  }
+  .top-nav a.active {
+    background: #c8860a;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(200,134,10,0.4);
+  }
+
+  header {
+    background: linear-gradient(135deg, #5a3a1a, #7a5a2a);
+    color: #faf0e0;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #c8860a;
+  }
+  header h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0;
+  }
+  header p {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 0.2rem;
+  }
+
+  /* CATEGORY BUTTONS */
+  .cat-bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    background: #efe5d5;
+    border-bottom: 2px solid #e0d0b0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+  .cat-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.45rem 0.8rem;
+    border-radius: 20px;
+    border: 2px solid #b09060;
+    background: #fff;
+    color: #5a3a1a;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.25s;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  .cat-btn.loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .cat-btn:hover { background: #f5edd5; }
+  .cat-btn.active {
+    background: #c8860a;
+    color: #fff;
+    border-color: #c8860a;
+    box-shadow: 0 2px 8px rgba(200,134,10,0.3);
+  }
+
+  /* COMPARISON AREA */
+  .compare-area {
+    display: flex;
+    gap: 1rem;
+    padding: 1.2rem;
+    max-width: 960px;
+    margin: 0 auto;
+    min-height: 300px;
+    align-items: stretch;
+  }
+
+  .side {
+    flex: 1;
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .side-khoisan {
+    background: linear-gradient(145deg, #f5ede0, #efe5d0);
+    border-color: #b08a40;
+  }
+  .side-boere {
+    background: linear-gradient(145deg, #e8efe0, #dfe8d5);
+    border-color: #5a8a3a;
+  }
+
+  .side-header {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .side-emoji {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.3rem;
+    transition: transform 0.4s;
+  }
+  .side-emoji.bounce {
+    animation: emojiBounce 0.5s ease;
+  }
+  @keyframes emojiBounce {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  .side-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.2rem;
+  }
+  .side-khoisan .side-name { color: #7a5a1a; }
+  .side-boere .side-name { color: #3a6a2a; }
+
+  .side-subtitle {
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .side-content {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .side-content.visible { opacity: 1; }
+
+  .side-content.slide-left {
+    animation: slideLeft 0.4s ease-out forwards;
+  }
+  .side-content.slide-right {
+    animation: slideRight 0.4s ease-out forwards;
+  }
+
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .cat-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px dashed rgba(0,0,0,0.1);
+  }
+
+  .fact-list {
+    list-style: none;
+    padding: 0;
+  }
+  .fact-list li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .fact-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0.3rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .side-khoisan .fact-list li::before { color: #b08a40; }
+  .side-boere .fact-list li::before { color: #4a8a2a; }
+
+  /* SHARED FACT (bottom) */
+  .shared-row {
+    max-width: 960px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1.2rem;
+  }
+  .shared-card {
+    background: linear-gradient(135deg, #fff8e0, #f5edd5);
+    border: 2px solid #c8860a;
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #5a3a1a;
+    opacity: 0;
+    transition: opacity 0.4s 0.3s;
+  }
+  .shared-card.visible { opacity: 1; }
+  .shared-card .shared-emoji { font-size: 1.2rem; margin-right: 0.3rem; }
+
+  /* BACK LINK */
+  .back-link {
+    text-align: center;
+    padding: 1.5rem;
+  }
+  .back-link a {
+    color: #8a6a2a;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.5rem 1.2rem;
+    border: 2px solid #c8860a;
+    border-radius: 10px;
+    transition: all 0.2s;
+  }
+  .back-link a:hover {
+    background: #c8860a;
+    color: #fff;
+  }
+
+  /* MOBILE */
+  @media (max-width: 650px) {
+    header h1 { font-size: 1.15rem; }
+    .top-nav { gap: 0.2rem; padding: 0.4rem 0.4rem; }
+    .top-nav a { font-size: 0.65rem; padding: 0.3rem 0.5rem; }
+    .cat-bar { justify-content: flex-start; padding: 0.4rem 0.5rem; gap: 0.3rem; }
+    .cat-btn { font-size: 0.65rem; padding: 0.35rem 0.6rem; }
+    .compare-area {
+      flex-direction: column;
+      gap: 0.8rem;
+      padding: 0.8rem;
+    }
+    .side { padding: 1rem; }
+    .side-emoji { font-size: 2rem; }
+    .side-name { font-size: 1rem; }
+    .fact-list li { font-size: 0.82rem; }
+
+    .side-content.slide-left { animation-name: slideUp; }
+    .side-content.slide-right { animation-name: slideUp; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="flitskaarte.html">🃏 Flitskaarte</a>
+  <a href="breinkaart.html">🧠 Breinkaart</a>
+  <a href="vergelyk.html" class="active">⚖️ Vergelyk</a>
+  <a href="prosesse.html">🔄 Prosesse</a>
+  <a href="rolle.html">👥 Rolle</a>
+</nav>
+
+<header>
+  <h1>⚖️ Khoisan vs Boere</h1>
+  <p>Interaktiewe Vergelyking · Graad 5 Geskiedenis · Kwartaal 2</p>
+</header>
+
+<div class="cat-bar" id="cat-bar"></div>
+
+<div class="compare-area">
+  <div class="side side-khoisan">
+    <div class="side-header">
+      <span class="side-emoji" id="khoisan-emoji">🏹</span>
+      <div class="side-name">Die Khoisan</div>
+      <div class="side-subtitle">Jagter-versamelaars & Veewagters</div>
+    </div>
+    <div class="side-content" id="khoisan-content"></div>
+  </div>
+  <div class="side side-boere">
+    <div class="side-header">
+      <span class="side-emoji" id="boere-emoji">🌾</span>
+      <div class="side-name">Die Boere</div>
+      <div class="side-subtitle">Afrika-boere (Saai- & Veeboerdery)</div>
+    </div>
+    <div class="side-content" id="boere-content"></div>
+  </div>
+</div>
+
+<div class="shared-row">
+  <div class="shared-card" id="shared-card"></div>
+</div>
+
+<div class="back-link">
+  <a href="flitskaarte.html">← Terug na Flitskaarte</a>
+</div>
+
+<script>
+const categories = [
+  {
+    id: "lewenswyse", emoji: "🚶", label: "Lewenswyse",
+    khoisan: [
+      "Jagter-versamelaars en veewagters",
+      "Nomadies — het rondgetrek agter kos en weivelde aan",
+      "Geen permanente woonplek nie"
+    ],
+    boere: [
+      "Saaiboerdery (gewasse geplant) en veeboerdery",
+      "Het op een plek gebly — permanente nedersettings",
+      "Het grond bewerk en oeste ingesamel"
+    ],
+    shared: "Albei het vir vleis gejag en vee aangehou"
+  },
+  {
+    id: "grond", emoji: "🌍", label: "Grond",
+    khoisan: [
+      "Geen konsep van grondeienaarskap",
+      "Grond behoort aan die hele gemeenskap",
+      "Het by die omgewing aangepas sonder permanente verandering"
+    ],
+    boere: [
+      "Geglo grond behoort aan hulle",
+      "Wou dit aan hul kinders nalaat",
+      "Het vrugbare grond gesoek en dit bewerk",
+      "Hul aktiwiteite en meer gevestigde lewenstyl het die omgewing verander"
+    ],
+    shared: "Albei het grond en water nodig gehad"
+  },
+  {
+    id: "leierskap", emoji: "👑", label: "Leierskap",
+    khoisan: [
+      "Klein groepies sonder amptelike leier",
+      "Ouer lede neem besluite",
+      "Almal was gelyk — geen hiërargie"
+    ],
+    boere: [
+      "Hoofman = rykste man (meeste beeste)",
+      "Besluit saam met ander ryk mans",
+      "Duidelike sosiale hiërargie"
+    ],
+    shared: "Senior mans het in albei groepe 'n belangrike rol gespeel"
+  },
+  {
+    id: "gemeenskap", emoji: "👥", label: "Gemeenskapsgrootte",
+    khoisan: [
+      "San: 12–40 mense per groep",
+      "Khoi-Khoi: 50–200 mense per groep",
+      "Kleiner, meer beweeglike groepe"
+    ],
+    boere: [
+      "Groter gemeenskappe — dorpies",
+      "Talle tradisionele woonplekke onder 'n stamhoof",
+      "Permanente nedersettings met baie families"
+    ],
+    shared: "Albei het in groepe saamgewoon vir veiligheid"
+  },
+  {
+    id: "skuiling", emoji: "🏠", label: "Skuiling",
+    khoisan: [
+      "San — grashutte, grotte, oop veld",
+      "Khoi-Khoi — grashutte in 'n sirkel uitgelê",
+      "Eenvoudige, tydelike strukture"
+    ],
+    boere: [
+      "Hutte met strooidakke en mure van modder/beesmis",
+      "Gebou om 'n sentrale veekraal",
+      "Hoë heining van doringtakke vir beskerming"
+    ],
+    shared: "Albei het hutte met natuurlike materiale gebou"
+  },
+  {
+    id: "kos", emoji: "🍖", label: "Kos",
+    khoisan: [
+      "Wilde plante, wortels en bessies",
+      "Wildsvleis van gejagde diere",
+      "Melk (Khoi-Khoi se vee)"
+    ],
+    boere: [
+      "Gekweekte groente — koring, sorghum",
+      "Vrugte — pampoen, waatlemoene",
+      "Vleis en melk — kon oorskot stoor"
+    ],
+    shared: "Albei het vleis geëet en melk gedrink"
+  },
+  {
+    id: "tegnologie", emoji: "🛠️", label: "Tegnologie",
+    khoisan: [
+      "Klipwerktuie (steentydperk)",
+      "Pyl en boog met gifpylpunte",
+      "Eenvoudige gereedskap van klip en hout"
+    ],
+    boere: [
+      "Yster- en koperwerktuie (ystertydperk)",
+      "Smeding van metaal",
+      "Erdewerk/pottebakkery en metaalwerk"
+    ],
+    shared: "Albei het werktuie gemaak om te oorleef"
+  },
+  {
+    id: "beeste", emoji: "🐄", label: "Beeste",
+    khoisan: [
+      "Khoi-Khoi het vee aangehou",
+      "Geen privaat besit by die San nie",
+      "Vee was 'n gemeenskaplike bron"
+    ],
+    boere: [
+      "Beeste behoort aan individue (slegs mans)",
+      "Meer beeste = ryker en belangriker",
+      "Gebruik vir lobola, betaling en offers"
+    ],
+    shared: "Beeste was vir albei groepe 'n bron van vleis en melk"
+  },
+  {
+    id: "interaksie", emoji: "🤝", label: "Interaksie",
+    khoisan: [
+      "Het vleis en diervelle aan die boere geruil",
+      "As jagters en veewagters deur boere in diens geneem",
+      "Die San het vaardighede om reën te maak met die boere gedeel",
+      "Het stories oor hul lewens vertel om mekaar te vermaak"
+    ],
+    boere: [
+      "Het ysterwerktuie, wapens en ornamente geruil vir vleis en velle",
+      "Het landbou en metaalwerktegnologie bekendgestel",
+      "Sommige Khoisan en boere het met mekaar getrou",
+      "Het die Khoisan se 'kliek'-klanke oorgeneem"
+    ],
+    shared: "Albei groepe het oor 2 000 jaar grotendeels vreedsaam saamgeleef"
+  }
+];
+
+let currentCat = -1;
+
+function buildCatBar() {
+  const bar = document.getElementById("cat-bar");
+  categories.forEach((cat, i) => {
+    const btn = document.createElement("button");
+    btn.className = "cat-btn";
+    btn.textContent = cat.emoji + " " + cat.label;
+    btn.onclick = () => selectCategory(i);
+    bar.appendChild(btn);
+    setTimeout(() => btn.classList.add("loaded"), 80 + i * 60);
+  });
+}
+
+function buildList(items) {
+  let html = '<ul class="fact-list">';
+  items.forEach(item => { html += "<li>" + item + "</li>"; });
+  html += "</ul>";
+  return html;
+}
+
+function selectCategory(idx) {
+  if (idx === currentCat) return;
+  currentCat = idx;
+  const cat = categories[idx];
+
+  // Update buttons
+  document.querySelectorAll(".cat-btn").forEach((b, i) => {
+    b.classList.toggle("active", i === idx);
+  });
+
+  // Animate content
+  const khoisanEl = document.getElementById("khoisan-content");
+  const boereEl = document.getElementById("boere-content");
+  const sharedEl = document.getElementById("shared-card");
+
+  // Fade out
+  khoisanEl.className = "side-content";
+  boereEl.className = "side-content";
+  sharedEl.classList.remove("visible");
+
+  // Bounce emojis
+  const khoisanEmoji = document.getElementById("khoisan-emoji");
+  const boereEmoji = document.getElementById("boere-emoji");
+  khoisanEmoji.classList.remove("bounce");
+  boereEmoji.classList.remove("bounce");
+  void khoisanEmoji.offsetWidth;
+  khoisanEmoji.classList.add("bounce");
+  boereEmoji.classList.add("bounce");
+
+  setTimeout(() => {
+    khoisanEl.innerHTML = '<div class="cat-title">' + cat.emoji + " " + cat.label + '</div>' + buildList(cat.khoisan);
+    boereEl.innerHTML = '<div class="cat-title">' + cat.emoji + " " + cat.label + '</div>' + buildList(cat.boere);
+
+    khoisanEl.className = "side-content slide-left";
+    boereEl.className = "side-content slide-right";
+
+    if (cat.shared) {
+      sharedEl.innerHTML = '<span class="shared-emoji">🤝</span> ' + cat.shared;
+      sharedEl.classList.add("visible");
+    } else {
+      sharedEl.innerHTML = "";
+      sharedEl.classList.remove("visible");
+    }
+  }, 200);
+}
+
+buildCatBar();
+setTimeout(() => selectCategory(0), 600);
+</script>
+</body>
+</html>
